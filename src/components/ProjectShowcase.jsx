@@ -738,7 +738,7 @@ export default function ProjectShowcase() {
             <div className="absolute inset-0 noise-texture opacity-[0.04] pointer-events-none z-[1]" />
 
             {/* ── Left Vertical Timeline Rail (Desktop) ── */}
-            <div className="absolute left-6 xl:left-10 top-1/2 -translate-y-1/2 z-40 hidden lg:flex items-center gap-4">
+            <div className="absolute left-4 xl:left-7 top-1/2 -translate-y-1/2 z-40 hidden lg:flex items-center gap-3">
                 <div className="relative flex flex-col items-center" style={{ height: '280px' }}>
                     <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-white/[0.08]" />
                     <div
@@ -791,26 +791,26 @@ export default function ProjectShowcase() {
                 </div>
             </div>
 
-            {/* ── Main Content Grid ── */}
-            <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:pl-24 lg:pr-10">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center">
+            {/* ── Main Content Grid (Full-Width Fluid Edge-to-Edge) ── */}
+            <div className="relative z-10 w-full px-5 sm:px-8 lg:pl-20 lg:pr-10 xl:pl-24 xl:pr-14">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
                     {/* ═══ LEFT COLUMN: Portfolio-Matched Project Info ═══ */}
-                    <div className="lg:col-span-5 order-2 lg:order-1">
+                    <div className="lg:col-span-6 order-2 lg:order-1">
                         {/* Counter + Scroll Hint */}
-                        <div className="flex items-center justify-between gap-4 mb-3 sm:mb-4">
-                            <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08]">
+                        <div className="flex items-center justify-between gap-4 mb-4 sm:mb-5">
+                            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08]">
                                 <span
                                     className="w-2 h-2 rounded-full animate-pulse"
                                     style={{ backgroundColor: activeProject.dotColor }}
                                 />
-                                <span className="text-[11px] font-mono tracking-[0.2em] text-gray-300 uppercase">
+                                <span className="text-xs font-mono tracking-[0.2em] text-gray-300 uppercase">
                                     {String(activeIndex + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
                                 </span>
                             </div>
 
-                            <span className="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.25em] text-gray-500">
+                            <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.25em] text-gray-500">
                                 Scroll to explore
-                                <svg className="w-3 h-3 animate-bounce" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                                <svg className="w-3.5 h-3.5 animate-bounce" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
                                 </svg>
                             </span>
@@ -825,30 +825,30 @@ export default function ProjectShowcase() {
                             }}
                         >
                             {/* Colored Dash + Original Project Title */}
-                            <div className="flex items-center gap-3 sm:gap-4 mb-2.5 sm:mb-3.5">
-                                <div className={`w-8 sm:w-10 h-1 rounded-full bg-gradient-to-r ${infoProject.btnGradient} flex-shrink-0`} />
-                                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.02em] text-white leading-[1.13]">
+                            <div className="flex items-center gap-3.5 sm:gap-4 mb-3 sm:mb-4">
+                                <div className={`w-9 sm:w-12 h-1 rounded-full bg-gradient-to-r ${infoProject.btnGradient} flex-shrink-0`} />
+                                <h2 className="text-4xl sm:text-5xl lg:text-[48px] font-semibold tracking-[-0.02em] text-white leading-[1.12]">
                                     {infoProject.title}
                                 </h2>
                             </div>
 
                             {/* Description */}
                             <p
-                                className="text-xs sm:text-[14.5px] font-medium leading-[1.45] mb-3.5 sm:mb-4 max-w-lg transition-colors duration-500"
+                                className="text-sm sm:text-base lg:text-[17px] font-medium leading-[1.52] mb-4 sm:mb-5 max-w-2xl transition-colors duration-500"
                                 style={{ color: infoProject.accentText }}
                             >
                                 {infoProject.description}
                             </p>
 
                             {/* Features (all 3 preserved, clean minimal indicator) */}
-                            <div className="space-y-1.5 sm:space-y-2 mb-4 sm:mb-5">
+                            <div className="space-y-2 sm:space-y-2.5 mb-5 sm:mb-6">
                                 {infoProject.features.map((feat, i) => (
                                     <div key={i} className="flex items-start gap-2.5">
                                         <span
-                                            className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0"
+                                            className="w-2 h-2 rounded-full mt-1.5 flex-shrink-0"
                                             style={{ backgroundColor: infoProject.dotColor }}
                                         />
-                                        <span className="text-[11px] sm:text-xs text-gray-300 leading-snug sm:leading-relaxed">
+                                        <span className="text-xs sm:text-sm text-gray-300 leading-relaxed">
                                             {feat}
                                         </span>
                                     </div>
@@ -856,11 +856,11 @@ export default function ProjectShowcase() {
                             </div>
 
                             {/* Tech Pills */}
-                            <div className="flex flex-wrap gap-1.5 mb-5 sm:mb-6">
+                            <div className="flex flex-wrap gap-2 mb-6 sm:mb-7">
                                 {infoProject.tech.map((t) => (
                                     <span
                                         key={t}
-                                        className="px-2.5 sm:px-3 py-1 rounded-full bg-white/[0.05] border border-white/[0.1] text-[10px] sm:text-[11px] font-medium text-gray-300"
+                                        className="px-3 sm:px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.1] text-xs font-medium text-gray-300"
                                     >
                                         {t}
                                     </span>
@@ -868,12 +868,12 @@ export default function ProjectShowcase() {
                             </div>
 
                             {/* Action Buttons */}
-                            <div className="flex flex-wrap items-center gap-3">
+                            <div className="flex flex-wrap items-center gap-3.5 sm:gap-4">
                                 <a
                                     href={infoProject.links?.live || '#'}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className={`px-5 sm:px-6 py-2 sm:py-2.5 rounded-full bg-gradient-to-r ${infoProject.btnGradient} text-white text-xs sm:text-sm font-medium hover:scale-105 transition-transform duration-300 shadow-lg`}
+                                    className={`px-6 sm:px-7 py-2.5 sm:py-3 rounded-full bg-gradient-to-r ${infoProject.btnGradient} text-white text-sm sm:text-[15px] font-medium hover:scale-105 transition-transform duration-300 shadow-lg`}
                                 >
                                     View Project
                                 </a>
@@ -881,7 +881,7 @@ export default function ProjectShowcase() {
                                     href={infoProject.links?.code || '#'}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="px-5 sm:px-6 py-2 sm:py-2.5 rounded-full border border-white/20 text-white text-xs sm:text-sm font-medium hover:bg-white/10 transition-all duration-300 flex items-center gap-2"
+                                    className="px-6 sm:px-7 py-2.5 sm:py-3 rounded-full border border-white/20 text-white text-sm sm:text-[15px] font-medium hover:bg-white/10 transition-all duration-300 flex items-center gap-2"
                                 >
                                     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                                         <path
@@ -914,13 +914,13 @@ export default function ProjectShowcase() {
                     {/* ═══ RIGHT COLUMN: Portfolio-Matched Split-Word Layered Stage ═══ */}
                     <div
                         ref={stageRef}
-                        className="lg:col-span-7 order-1 lg:order-2 relative h-[230px] sm:h-[340px] lg:h-[520px] xl:h-[560px] flex items-center justify-center pointer-events-none"
+                        className="lg:col-span-6 order-1 lg:order-2 relative h-[220px] sm:h-[320px] lg:h-[460px] xl:h-[510px] flex items-center justify-center pointer-events-none"
                     >
                         {/* Entrance Bloom Disc */}
                         <div
                             ref={bloomRef}
                             aria-hidden="true"
-                            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] sm:w-[440px] h-[280px] sm:h-[440px] rounded-full opacity-0 blur-[40px]"
+                            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] sm:w-[400px] h-[260px] sm:h-[400px] rounded-full opacity-0 blur-[40px]"
                             style={{
                                 background: `radial-gradient(circle, ${activeProject.glowPrimary} 0%, ${activeProject.glowSecondary} 50%, transparent 72%)`,
                             }}
@@ -931,14 +931,14 @@ export default function ProjectShowcase() {
                             ref={w1Ref}
                             aria-hidden="true"
                             style={{ opacity: entered ? 1 : 0 }}
-                            className="absolute left-0 sm:left-2 lg:left-4 top-1 sm:top-4 lg:top-6 z-10 pointer-events-none select-none will-change-transform"
+                            className="absolute left-0 sm:left-2 lg:left-2 top-1 sm:top-4 lg:top-4 z-10 pointer-events-none select-none will-change-transform"
                         >
                             <span
                                 className="inline-block uppercase text-white whitespace-nowrap origin-left"
                                 style={{
                                     fontFamily: "'League Gothic', 'Arial Narrow', sans-serif",
                                     fontWeight: 400,
-                                    fontSize: 'clamp(4.8rem, 14.5vw, 13.5rem)',
+                                    fontSize: 'clamp(4.2rem, 12vw, 12.2rem)',
                                     lineHeight: 0.78,
                                     letterSpacing: '-0.02em',
                                     transform: 'scaleX(0.835)',
@@ -967,7 +967,7 @@ export default function ProjectShowcase() {
                                                 transform: 'translate3d(0,0,0) rotate(-8deg)',
                                                 filter: 'drop-shadow(0 22px 28px rgba(0, 0, 0, 0.7))',
                                             }}
-                                            className="absolute right-[5%] sm:right-[7%] top-[7%] sm:top-[10%] w-[28%] sm:w-[29%] max-w-[205px] aspect-[9/15] z-10 will-change-transform rounded-xl sm:rounded-2xl p-1 sm:p-1.5 bg-[#0a0a0c]/95 border border-white/15 overflow-hidden"
+                                            className="absolute right-[3%] sm:right-[4%] top-[7%] sm:top-[10%] w-[26%] sm:w-[27%] max-w-[200px] aspect-[9/15] z-10 will-change-transform rounded-xl sm:rounded-2xl p-1 sm:p-1.5 bg-[#0a0a0c]/95 border border-white/15 overflow-hidden"
                                         >
                                             <div className="relative w-full h-full rounded-lg sm:rounded-xl overflow-hidden bg-[#050505]">
                                                 <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-8 sm:w-10 h-1 rounded-full bg-white/25 z-10" />
@@ -991,7 +991,7 @@ export default function ProjectShowcase() {
                                                 transform: 'translate3d(0,0,0) rotate(-5.5deg)',
                                                 filter: 'drop-shadow(0 28px 36px rgba(0, 0, 0, 0.75))',
                                             }}
-                                            className="absolute left-[4%] sm:left-[6%] top-[21%] sm:top-[22%] w-[72%] sm:w-[74%] max-w-[510px] z-20 will-change-transform rounded-xl sm:rounded-2xl bg-[#0a0a0c]/95 border border-white/15 overflow-hidden"
+                                            className="absolute left-[3%] sm:left-[5%] top-[20%] sm:top-[22%] w-[70%] sm:w-[71%] max-w-[530px] z-20 will-change-transform rounded-xl sm:rounded-2xl bg-[#0a0a0c]/95 border border-white/15 overflow-hidden"
                                         >
                                             {/* Minimal macOS Window Header */}
                                             <div className="flex items-center justify-between px-3 sm:px-3.5 py-1.5 sm:py-2 bg-white/[0.04] border-b border-white/10">
@@ -1032,7 +1032,7 @@ export default function ProjectShowcase() {
                                 style={{
                                     fontFamily: "'League Gothic', 'Arial Narrow', sans-serif",
                                     fontWeight: 400,
-                                    fontSize: 'clamp(5.2rem, 16vw, 14.8rem)',
+                                    fontSize: 'clamp(4.6rem, 13.2vw, 13.5rem)',
                                     lineHeight: 0.78,
                                     letterSpacing: '-0.02em',
                                     transform: 'scaleX(0.835)',
