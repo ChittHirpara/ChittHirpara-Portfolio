@@ -215,15 +215,8 @@ function CertCard({ cert, index, onClick }) {
                         className="w-full h-full object-cover object-top transition-transform duration-700"
                         style={{
                             transform: hovered ? 'scale(1.06)' : 'scale(1)',
-                            filter: hovered ? 'brightness(0.85)' : 'brightness(0.65)',
                         }}
                         draggable={false}
-                    />
-
-                    {/* Gradient fade */}
-                    <div
-                        className="absolute inset-0"
-                        style={{ background: 'linear-gradient(to bottom, transparent 30%, #0c0c0c 100%)' }}
                     />
 
                     {/* Tag chip */}
@@ -370,11 +363,11 @@ export default function CertificationSection() {
                         initial={{ opacity: 0, y: 30 }}
                         animate={isInView ? { opacity: 1, y: 0 } : {}}
                         transition={{ duration: 0.8, delay: 0.1 }}
-                        className="text-5xl sm:text-6xl lg:text-7xl xl:text-[80px] font-bold tracking-tighter"
+                        className="text-5xl sm:text-6xl lg:text-7xl xl:text-[80px] font-bold tracking-tighter leading-[1.12]"
                     >
                         <span className="text-white">The Proof </span>
                         <span
-                            className="italic bg-gradient-to-r from-pink-400 via-rose-400 to-orange-400 bg-clip-text text-transparent"
+                            className="inline-block italic bg-gradient-to-r from-pink-400 via-rose-400 to-orange-400 bg-clip-text text-transparent pr-3"
                             style={{ fontFamily: 'Playfair Display, Georgia, serif' }}
                         >
                             Behind

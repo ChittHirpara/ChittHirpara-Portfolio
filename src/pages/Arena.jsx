@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
-import { motion, useInView, AnimatePresence } from 'framer-motion'
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import Navbar from '../components/Navbar'
 import ClosingSection from '../components/ClosingSection'
 import ContactModal from '../components/ContactModal'
-import CombatRecordHUD, { AnimatedCounter } from '../components/CombatRecordHUD'
+import { AnimatedCounter } from '../components/CombatRecordHUD'
 import SEO from '../components/SEO'
 // ─── Hackathon Data ──────────────────────────────────────────────
 const offlineHackathons = [
@@ -576,9 +576,6 @@ export default function Arena() {
                     ))}
                 </div>
             </section>
-
-            {/* ═══ COMBAT RECORD SECTION ═══ */}
-            <CombatRecordHUD />
 
             <ClosingSection />
             

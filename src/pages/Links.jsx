@@ -1,8 +1,7 @@
-import { useEffect } from 'react'
 import { motion } from 'framer-motion'
-import Lenis from '@studio-freight/lenis'
 import Navbar from '../components/Navbar'
-import SEO from '../components/SEO';
+import SEO from '../components/SEO'
+import ClosingSection from '../components/ClosingSection'
 
 const socialLinks = [
     { number: '01', name: 'GITHUB', url: 'https://github.com/ChittHirpara' },
@@ -147,8 +146,9 @@ export default function Links() {
                 </div>
             </section>
 
-            {/* Bottom Spacing */}
-            <div className="h-32" />
+            {/* Bottom Spacing + Shared Site Footer */}
+            <div className="h-16" />
+            <ClosingSection />
         </div>
     )
 }

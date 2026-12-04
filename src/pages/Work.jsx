@@ -30,7 +30,7 @@ export default function Work() {
             <WorkHero />
 
             {/* VENTURE SHOWCASE Section Divider */}
-            <section className="relative py-16 sm:py-20 px-6 sm:px-12">
+            <section className="relative pt-14 pb-4 sm:pt-20 sm:pb-6 px-6 sm:px-12">
                 <div className="max-w-7xl mx-auto text-center">
                     {/* Use animate (not whileInView) so scroll-drift can't hide these */}
                     <motion.p
@@ -53,7 +53,7 @@ export default function Work() {
                         </span>
                     </motion.h2>
                     <motion.div
-                        className="w-24 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent mx-auto mt-8"
+                        className="w-24 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent mx-auto mt-6"
                         initial={{ scaleX: 0 }}
                         animate={mounted ? { scaleX: 1 } : {}}
                         transition={{ duration: 1.2, delay: 0.45 }}

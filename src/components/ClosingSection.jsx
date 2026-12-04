@@ -33,10 +33,10 @@ function SocialIcon({ children, href, delay }) {
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay }}
-            whileHover={{ y: -5, scale: 1.1, color: '#FFFFFF' }} // Enhanced hover
-            className="w-9 h-9 flex items-center justify-center text-gray-500 transition-all duration-300 relative group"
+            whileHover={{ y: -5, scale: 1.1, color: '#FFFFFF' }}
+            className="w-9 h-9 flex items-center justify-center text-zinc-400 hover:text-[#ffffff] transition-all duration-300 relative group"
         >
-            <div className="absolute inset-0 rounded-full bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 scale-0 group-hover:scale-100" /> {/* Background glow */}
+            <div className="absolute inset-0 rounded-full bg-[#ffffff]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 scale-0 group-hover:scale-100" />
             <div className="relative z-10">{children}</div>
         </motion.a>
     )
@@ -50,20 +50,61 @@ export default function ClosingSection() {
     const [legalModal, setLegalModal] = useState(null)
 
     return (
-        <section ref={sectionRef} className="relative pt-16 pb-12 px-6 sm:px-12 lg:px-20 bg-black overflow-hidden">
-            {/* Noise grain texture */}
-            <div className="absolute inset-0 noise-texture opacity-5" />
+        <footer ref={sectionRef} className="relative pt-24 sm:pt-32 pb-14 px-6 sm:px-12 lg:px-20 bg-[#050505] overflow-hidden">
+            {/* Skylight Fish Swarm Looping Background Video */}
+            <div className="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+                {/* Ambient underwater teal/cyan glow so wide screens never feel blank on the sides */}
+                <div
+                    className="absolute inset-0"
+                    style={{
+                        background:
+                            'radial-gradient(ellipse 45% 75% at 15% 60%, rgba(13, 148, 136, 0.16) 0%, transparent 70%), radial-gradient(ellipse 45% 75% at 85% 55%, rgba(14, 165, 233, 0.14) 0%, transparent 70%)',
+                    }}
+                />
 
-            <div className="max-w-7xl mx-auto">
+                <video
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    poster="/videos/skylight-fish-swarm.webp"
+                    className="relative w-full h-full object-cover object-[50%_48%] opacity-95 brightness-110 contrast-105"
+                >
+                    <source src="/videos/skylight-fish-swarm.mp4" type="video/mp4" />
+                </video>
+
+                {/* Top seamless blend from the preceding section */}
+                <div
+                    className="absolute inset-x-0 top-0 h-28 sm:h-32"
+                    style={{ background: 'linear-gradient(to bottom, var(--bg-primary) 0%, rgba(5,5,5,0.45) 50%, transparent 100%)' }}
+                />
+
+                {/* Subtle edge softening without hiding the fish swarm */}
+                <div
+                    className="absolute inset-0"
+                    style={{
+                        background: 'radial-gradient(ellipse 85% 78% at 50% 48%, transparent 45%, rgba(5,5,5,0.48) 85%, rgba(5,5,5,0.78) 100%)',
+                    }}
+                />
+
+                {/* Bottom edge fade */}
+                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-transparent" />
+            </div>
+
+            {/* Noise grain texture */}
+            <div className="absolute inset-0 noise-texture opacity-[0.04] pointer-events-none" />
+
+            <div className="relative z-10 max-w-7xl mx-auto">
                 {/* Top CTA Area */}
-                <div className="relative mb-16">
-                    <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12">
+                <div className="relative mb-14 sm:mb-20">
+                    <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10 lg:gap-12">
                         {/* Left - Avatar + Headline */}
                         <motion.div
                             initial={{ opacity: 0, y: 40 }}
                             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
                             transition={{ duration: 0.9, ease: [0.25, 0.1, 0.25, 1] }}
-                            className="flex items-start gap-6"
+                            className="flex items-center gap-5 sm:gap-6"
                         >
                             {/* Avatar */}
                             <motion.div
@@ -71,8 +112,8 @@ export default function ClosingSection() {
                                 animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
                                 transition={{ duration: 0.6, delay: 0.12 }}
                                 whileHover={{ scale: 1.05, y: -2 }}
-                                className="w-16 h-16 rounded-full overflow-hidden border-2 border-white/10 flex-shrink-0"
-                                style={{ boxShadow: '0 0 30px rgba(255,255,255,0.1)' }}
+                                className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full overflow-hidden border-2 border-[#ffffff]/25 flex-shrink-0"
+                                style={{ boxShadow: '0 0 32px rgba(56, 189, 248, 0.28)' }}
                             >
                                 <img
                                     src="/images/chitt-4.jpg"
@@ -82,11 +123,11 @@ export default function ClosingSection() {
                             </motion.div>
 
                             {/* Headline */}
-                            <div>
-                                <h2 className="text-5xl lg:text-7xl font-bold tracking-tight leading-[1.1]">
-                                    <span className="text-white">Let's create</span>
+                            <div className="drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
+                                <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight leading-[1.06]">
+                                    <span className="text-[#ffffff]">Let's create</span>
                                     <br />
-                                    <span className="text-gray-500">something real.</span>
+                                    <span className="text-zinc-200/90">something real.</span>
                                 </h2>
                             </div>
                         </motion.div>
@@ -96,14 +137,14 @@ export default function ClosingSection() {
                             initial={{ opacity: 0, x: 30 }}
                             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
                             transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                            className="hidden lg:flex flex-col items-end gap-4"
+                            className="flex flex-col items-start lg:items-end gap-3.5"
                         >
                             {/* Rainbow border wrapper as the interactive button */}
                             <motion.button
                                 onClick={() => setModalOpen(true)}
                                 whileHover={{ scale: 1.03 }}
                                 whileTap={{ scale: 0.97 }}
-                                className="relative p-[2px] rounded-full outline-none group"
+                                className="relative p-[2px] rounded-full outline-none group cursor-pointer shadow-[0_12px_40px_rgba(0,0,0,0.65)]"
                                 style={{
                                     background: 'conic-gradient(from 0deg, #ff0000, #ff7700, #ffff00, #00ff00, #0099ff, #9900ff, #ff0099, #ff0000)',
                                     animation: 'spin 3s linear infinite',
@@ -117,32 +158,34 @@ export default function ClosingSection() {
                                     }
                                 `}</style>
                                 {/* Inner black fill */}
-                                <div className="relative flex items-center gap-3 px-9 py-4 rounded-full bg-black text-white font-bold text-lg tracking-wide">
-                                    <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                                <div className="relative flex items-center gap-3 px-7 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#050505]/85 backdrop-blur-md text-[#ffffff] font-bold text-base sm:text-lg tracking-wide">
+                                    <span className="w-2 h-2 rounded-full bg-[#ffffff] animate-pulse" />
                                     LET'S CONNECT
                                     <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                                     </svg>
                                 </div>
                             </motion.button>
-                            <p className="text-gray-500 text-sm font-medium tracking-wider uppercase">I'll reply within 24 hours ✦</p>
+                            <p className="text-zinc-200/85 text-xs sm:text-sm font-medium tracking-wider uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+                                I'll reply within 24 hours ✦
+                            </p>
                         </motion.div>
                     </div>
                 </div>
 
-                {/* Footer Container Card */}
+                {/* Footer Container Card — Sheer transparent glass so the swimming fish stay clearly visible */}
                 <motion.div
                     initial={{ opacity: 0, y: 50 }}
                     animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
                     transition={{ duration: 0.8, delay: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
-                    className="rounded-[28px] bg-white/[0.02] border border-white/[0.06] p-8 lg:p-12"
-                    style={{ boxShadow: '0 -20px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.03)' }}
+                    className="rounded-[28px] bg-gradient-to-b from-[#05070a]/25 via-[#05070a]/35 to-[#050505]/65 border border-[#ffffff]/15 p-8 lg:p-12"
+                    style={{ boxShadow: '0 20px 60px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12)' }}
                 >
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
                         {/* Left - Brand Block */}
-                        <div>
-                            <h3 className="text-3xl font-bold text-white mb-6 tracking-tight">CHITT</h3>
-                            <p className="text-gray-500 leading-relaxed max-w-md text-sm">
+                        <div className="drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+                            <h3 className="text-3xl font-bold text-[#ffffff] mb-6 tracking-tight">CHITT</h3>
+                            <p className="text-zinc-200/90 leading-relaxed max-w-md text-sm">
                                 Building digital experiences that matter, one line of code at a time.
                                 Crafting interfaces that feel alive, solving problems that make a difference,
                                 and turning ideas into reality. Every pixel has a purpose.
@@ -151,10 +194,10 @@ export default function ClosingSection() {
                         </div>
 
                         {/* Right - Navigation Columns */}
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
                             {Object.entries(navLinks).map(([category, links], catIndex) => (
                                 <div key={category}>
-                                    <h4 className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-4">
+                                    <h4 className="text-zinc-200 text-xs font-semibold uppercase tracking-wider mb-4">
                                         {category}
                                     </h4>
                                     <ul className="space-y-3">
@@ -176,11 +219,11 @@ export default function ClosingSection() {
                                                                 href={target}
                                                                 target="_blank"
                                                                 rel="noopener noreferrer"
-                                                                className="text-gray-500 text-sm hover:text-white transition-colors duration-300 relative group inline-flex items-center gap-1"
+                                                                className="text-zinc-300/90 text-sm hover:text-[#ffffff] transition-colors duration-300 relative group inline-flex items-center gap-1"
                                                             >
                                                                 {link}
-                                                                <span className="text-[10px] opacity-60">↗</span>
-                                                                <span className="absolute bottom-0 left-0 w-0 h-px bg-white/30 group-hover:w-full transition-all duration-300" />
+                                                                <span className="text-[10px] opacity-70">↗</span>
+                                                                <span className="absolute bottom-0 left-0 w-0 h-px bg-[#ffffff]/40 group-hover:w-full transition-all duration-300" />
                                                             </a>
                                                         )
                                                     }
@@ -189,10 +232,10 @@ export default function ClosingSection() {
                                                         return (
                                                             <Link
                                                                 to={target}
-                                                                className="text-gray-500 text-sm hover:text-white transition-colors duration-300 relative group inline-block"
+                                                                className="text-zinc-300/90 text-sm hover:text-[#ffffff] transition-colors duration-300 relative group inline-block"
                                                             >
                                                                 {link}
-                                                                <span className="absolute bottom-0 left-0 w-0 h-px bg-white/30 group-hover:w-full transition-all duration-300" />
+                                                                <span className="absolute bottom-0 left-0 w-0 h-px bg-[#ffffff]/40 group-hover:w-full transition-all duration-300" />
                                                             </Link>
                                                         )
                                                     }
@@ -201,16 +244,16 @@ export default function ClosingSection() {
                                                         return (
                                                             <button
                                                                 onClick={() => setLegalModal(link)}
-                                                                className="text-gray-500 text-sm hover:text-white transition-colors duration-300 relative group inline-block text-left"
+                                                                className="text-zinc-300/90 text-sm hover:text-[#ffffff] transition-colors duration-300 relative group inline-block text-left cursor-pointer"
                                                             >
                                                                 {link}
-                                                                <span className="absolute bottom-0 left-0 w-0 h-px bg-white/30 group-hover:w-full transition-all duration-300" />
+                                                                <span className="absolute bottom-0 left-0 w-0 h-px bg-[#ffffff]/40 group-hover:w-full transition-all duration-300" />
                                                             </button>
                                                         )
                                                     }
 
                                                     return (
-                                                        <span className="text-gray-500 text-sm">{link}</span>
+                                                        <span className="text-zinc-300/90 text-sm">{link}</span>
                                                     )
                                                 })()}
                                             </motion.li>
@@ -222,7 +265,7 @@ export default function ClosingSection() {
                     </div>
 
                     {/* Divider */}
-                    <div className="h-px bg-white/[0.06] my-8 lg:my-10" />
+                    <div className="h-px bg-[#ffffff]/15 my-8 lg:my-10" />
 
                     {/* Bottom Bar */}
                     <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
@@ -231,7 +274,7 @@ export default function ClosingSection() {
                             initial={{ opacity: 0 }}
                             animate={isInView ? { opacity: 1 } : { opacity: 0 }}
                             transition={{ duration: 0.5, delay: 0.7 }}
-                            className="text-gray-600 text-xs"
+                            className="text-zinc-300/80 text-xs drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]"
                         >
                             © 2026 Chitt Hirpara. All rights reserved.
                         </motion.p>
@@ -317,6 +360,6 @@ export default function ClosingSection() {
                     </motion.div>
                 )}
             </AnimatePresence>
-        </section>
+        </footer>
     )
 }

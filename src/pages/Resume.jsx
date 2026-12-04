@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import Navbar from '../components/Navbar'
 import SEO from '../components/SEO'
+import ClosingSection from '../components/ClosingSection'
 
 
 const profile = {
@@ -192,6 +193,9 @@ export default function Resume() {
                     }
                 }
             `}</style>
+
+            {/* Shared Site Footer */}
+            <ClosingSection />
         </div>
     )
 }

@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 // Eager — visible immediately
 import Navbar from '../components/Navbar'
 import HeroSection from '../components/HeroSection'
+import ChequeredSeam from '../components/ChequeredSeam'
 import HeroLayout from '../components/HeroLayout'
 import SEO from '../components/SEO'
 
@@ -35,12 +36,15 @@ export default function Home() {
             {/* First Section: Hero with "CHITT HIRPARA" headline */}
             <HeroSection />
 
+            {/* KIMI Chequered Dissolve Seam into dark Bento section */}
+            <ChequeredSeam />
+
             {/* Second Section: 5-Panel Glassmorphism Grid */}
             <HeroLayout />
 
             {/* Section Divider - VENTURE SHOWCASE */}
             <Suspense fallback={<SectionFallback />}>
-                <section className="relative py-16 sm:py-20 px-6 sm:px-12">
+                <section className="relative pt-14 pb-4 sm:pt-20 sm:pb-6 px-6 sm:px-12">
                     <div className="max-w-7xl mx-auto text-center">
                         <motion.p
                             className="text-[10px] font-bold tracking-[0.3em] text-gray-500 uppercase mb-4"
@@ -62,7 +66,7 @@ export default function Home() {
                             </span>
                         </motion.h2>
                         <motion.div
-                            className="w-24 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent mx-auto mt-8"
+                            className="w-24 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent mx-auto mt-6"
                             initial={{ scaleX: 0 }}
                             whileInView={{ scaleX: 1 }}
                             transition={{ duration: 1.4, delay: 0.4 }}
