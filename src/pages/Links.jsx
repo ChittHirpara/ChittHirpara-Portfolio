@@ -39,53 +39,63 @@ export default function Links() {
                         Connect / Follow / Chat
                     </motion.p>
 
-                    {/* Giant text with photo */}
-                    <div className="relative">
-                        <motion.h1
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ duration: 0.8, delay: 0.1 }}
-                            className="text-[12vw] md:text-[10vw] lg:text-[9vw] font-black tracking-tighter leading-[0.85] text-white"
-                            style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}
-                        >
-                            MY
-                        </motion.h1>
+                    {/* Split Hero: Headline Left + Large Round Portrait Right */}
+                    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-12">
+                        <div>
+                            <motion.h1
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ duration: 0.8, delay: 0.1 }}
+                                className="text-[12vw] md:text-[10vw] lg:text-[8.5vw] font-black tracking-tighter leading-[0.85] text-white"
+                                style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}
+                            >
+                                MY
+                            </motion.h1>
 
-                        <div className="flex items-center gap-8">
                             <motion.h1
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 transition={{ duration: 0.8, delay: 0.2 }}
-                                className="text-[12vw] md:text-[10vw] lg:text-[9vw] font-black tracking-tighter leading-[0.85] text-gray-600"
+                                className="text-[12vw] md:text-[10vw] lg:text-[8.5vw] font-black tracking-tighter leading-[0.85] text-gray-600"
                                 style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}
                             >
                                 DIGITAL
                             </motion.h1>
 
-                            {/* Profile Photo */}
-                            <motion.div
-                                initial={{ opacity: 0, scale: 0.8 }}
-                                animate={{ opacity: 1, scale: 1 }}
+                            <motion.h1
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
                                 transition={{ duration: 0.8, delay: 0.3 }}
-                                className="hidden lg:block w-40 h-40 xl:w-48 xl:h-48 rounded-full overflow-hidden border-4 border-white/10 flex-shrink-0"
+                                className="text-[12vw] md:text-[10vw] lg:text-[8.5vw] font-black tracking-tighter leading-[0.85] text-white"
+                                style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}
                             >
+                                PRESENCE
+                            </motion.h1>
+                        </div>
+
+                        {/* Right - Round Profile Photo */}
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.9 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ duration: 0.8, delay: 0.3 }}
+                            className="relative flex justify-center lg:justify-end flex-shrink-0"
+                        >
+                            <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-0 rounded-full blur-[70px] opacity-25 scale-110"
+                                style={{
+                                    background:
+                                        'radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(0,0,0,0) 72%)',
+                                }}
+                            />
+                            <div className="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 xl:w-80 xl:h-80 rounded-full overflow-hidden border-4 border-white/10 shadow-2xl">
                                 <img
                                     src="/images/chitt-1.jpg"
                                     alt="Chitt Hirpara"
                                     className="w-full h-full object-cover"
                                 />
-                            </motion.div>
-                        </div>
-
-                        <motion.h1
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ duration: 0.8, delay: 0.3 }}
-                            className="text-[12vw] md:text-[10vw] lg:text-[9vw] font-black tracking-tighter leading-[0.85] text-white"
-                            style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}
-                        >
-                            PRESENCE
-                        </motion.h1>
+                            </div>
+                        </motion.div>
                     </div>
                 </div>
             </section>

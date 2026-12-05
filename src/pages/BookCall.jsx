@@ -1,9 +1,12 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Navbar from '../components/Navbar'
 import ClosingSection from '../components/ClosingSection'
 import ContactModal from '../components/ContactModal'
+import ErrorBoundary from '../components/ErrorBoundary'
 import SEO from '../components/SEO'
+
+const KeychainCanvas = lazy(() => import('../components/KeychainCanvas'))
 
 export default function BookCall() {
     const [modalOpen, setModalOpen] = useState(false)
@@ -103,19 +106,34 @@ export default function BookCall() {
                             </motion.div>
                         </div>
 
-                        {/* Right - Profile Photo */}
+                        {/* Right - Interactive 3D Physics Keychain */}
                         <motion.div
-                            className="flex justify-center lg:justify-end"
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.8, delay: 0.4 }}
+                            className="w-full flex justify-center lg:justify-end"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ duration: 0.4, delay: 0.05 }}
                         >
-                            <div className="w-64 h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden border-4 border-white/10 shadow-2xl">
-                                <img
-                                    src="/images/chitt-4.jpg"
-                                    alt="Chitt Hirpara"
-                                    className="w-full h-full object-cover"
-                                />
+                            <div className="w-full max-w-[580px] mx-auto lg:ml-auto">
+                                <ErrorBoundary
+                                    fallback={
+                                        <div className="w-full h-[400px] sm:h-[460px] lg:h-[540px] flex items-center justify-center rounded-2xl border border-white/10 bg-white/[0.02] text-gray-500 text-sm">
+                                            Interactive 3D keychain unavailable
+                                        </div>
+                                    }
+                                >
+                                    <Suspense
+                                        fallback={
+                                            <div
+                                                className="w-full h-[400px] sm:h-[460px] lg:h-[540px] flex items-center justify-center text-xs uppercase tracking-[0.2em] text-gray-500"
+                                                aria-hidden="true"
+                                            >
+                                                Loading charms…
+                                            </div>
+                                        }
+                                    >
+                                        <KeychainCanvas />
+                                    </Suspense>
+                                </ErrorBoundary>
                             </div>
                         </motion.div>
                     </div>
