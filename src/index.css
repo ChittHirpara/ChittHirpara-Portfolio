@@ -13,17 +13,6 @@
   --accent-gradient: linear-gradient(135deg, #ec4899, #f97316);
 }
 
-:root.light {
-  --bg-primary: #ffffff;
-  --bg-secondary: #f5f5f5;
-  --bg-card: rgba(255, 255, 255, 0.9);
-  --text-primary: #0a0a0a;
-  --text-secondary: #666666;
-  --text-muted: #999999;
-  --border-color: rgba(0, 0, 0, 0.08);
-  --glass-bg: rgba(255, 255, 255, 0.7);
-}
-
 @layer base {
   * {
     @apply box-border;
@@ -140,14 +129,6 @@
         rgba(0, 0, 0, 0.6) 100%);
   }
 
-  :root.light .vignette {
-    background: radial-gradient(circle at 50% 50%,
-        transparent 0%,
-        transparent 40%,
-        rgba(255, 255, 255, 0.3) 70%,
-        rgba(255, 255, 255, 0.6) 100%);
-  }
-
   /* Luxury serif italic */
   .serif-italic {
     font-family: 'Playfair Display', serif;
@@ -170,27 +151,24 @@
     pointer-events: none;
   }
 
-  :root.light .noise-texture {
-    opacity: 0.025;
-  }
-
   /* Glass card optimized for GPU (no backdrop-filter to prevent scroll lag) */
   .glass-card {
     background: rgba(18, 18, 18, 0.96);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow:
       0 8px 32px rgba(0, 0, 0, 0.4),
-      inset 0 1px 0 rgba(255, 255, 255, 0.03);
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
     transition: all 0.3s ease;
     will-change: transform;
     transform: translateZ(0);
   }
 
   .glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.22);
     box-shadow:
       0 12px 48px rgba(0, 0, 0, 0.5),
       0 0 40px rgba(249, 115, 22, 0.05),
-      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
   }
 
   /* Photo stack hover effects */
@@ -200,50 +178,6 @@
 
   .photo-stack:hover img:nth-child(3) {
     transform: rotate(8deg) translateX(20px);
-  }
-
-  /* Light mode specific overrides for common patterns */
-  :root.light .bg-black {
-    background-color: var(--bg-primary) !important;
-  }
-
-  :root.light .text-white {
-    color: var(--text-primary) !important;
-  }
-
-  :root.light .text-gray-300,
-  :root.light .text-gray-400 {
-    color: var(--text-secondary) !important;
-  }
-
-  :root.light .text-gray-500,
-  :root.light .text-gray-600 {
-    color: var(--text-muted) !important;
-  }
-
-  :root.light .bg-white\/5,
-  :root.light .bg-white\/\[0\.03\],
-  :root.light .bg-white\/\[0\.05\] {
-    background-color: rgba(0, 0, 0, 0.03) !important;
-  }
-
-  :root.light .bg-white\/\[0\.02\] {
-    background-color: rgba(0, 0, 0, 0.02) !important;
-  }
-
-  :root.light .border-white\/10,
-  :root.light .border-white\/\[0\.06\],
-  :root.light .border-white\/\[0\.08\],
-  :root.light .border-white\/\[0\.1\] {
-    border-color: rgba(0, 0, 0, 0.08) !important;
-  }
-
-  :root.light [class*="bg-[#1a1a1a]"] {
-    background-color: #f5f5f5 !important;
-  }
-
-  :root.light [class*="bg-[#2a2a2a]"] {
-    background-color: #e5e5e5 !important;
   }
 
   /* Notched corners for clock cutout effect */

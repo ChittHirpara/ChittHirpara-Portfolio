@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import Navbar from '../components/Navbar'
 import WorkHero from '../components/WorkHero'
+import WorkExperienceSection from '../components/WorkExperienceSection'
 import ProjectShowcase from '../components/ProjectShowcase'
 import GitHubActivitySection from '../components/GitHubActivitySection'
 import DecodingLogicSection from '../components/DecodingLogicSection'
@@ -19,7 +20,7 @@ export default function Work() {
 
     return (
         <div className="relative bg-black min-h-screen">
-            <SEO title="Work" description="Browse Chitt Hirpara's project portfolio — ThreatLens, AgriCert, FleetFlow, and more full-stack, AI, and blockchain ventures built with React, Node.js, and modern web technologies." />
+            <SEO title="Experience & Work" description="Browse Chitt Hirpara's engineering experience and project portfolio — ThreatLens, AgriCert, FleetFlow, and more full-stack, AI, and blockchain ventures built with React, Node.js, and modern web technologies." />
             {/* Noise Texture Overlay */}
             <div className="fixed inset-0 noise-texture pointer-events-none z-0" />
 
@@ -29,8 +30,11 @@ export default function Work() {
             {/* Work Hero */}
             <WorkHero />
 
+            {/* Professional Work Experience Section */}
+            <WorkExperienceSection />
+
             {/* VENTURE SHOWCASE Section Divider */}
-            <section className="relative pt-14 pb-4 sm:pt-20 sm:pb-6 px-6 sm:px-12">
+            <section id="venture-showcase" className="relative pt-14 pb-4 sm:pt-20 sm:pb-6 px-6 sm:px-12">
                 <div className="max-w-7xl mx-auto text-center">
                     {/* Use animate (not whileInView) so scroll-drift can't hide these */}
                     <motion.p

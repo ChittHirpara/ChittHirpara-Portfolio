@@ -1,5 +1,3 @@
-import { useEffect } from 'react'
-import Lenis from '@studio-freight/lenis'
 import Navbar from '../components/Navbar'
 import LabSection from '../components/LabSection'
 import ClosingSection from '../components/ClosingSection'

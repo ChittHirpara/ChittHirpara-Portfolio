@@ -8,7 +8,8 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          'three-vendor': ['three', '@react-three/fiber', '@react-three/drei'],
+          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+          'three-vendor': ['three'],
           'animation-vendor': ['framer-motion', 'gsap'],
           'firebase-vendor': ['firebase/app', 'firebase/firestore'],
         },

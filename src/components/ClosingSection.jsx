@@ -10,7 +10,7 @@ const linkRoutes = {
     'Guestbook': '/guestbook',
     'Uses': '/uses',
     'About Me': '/about',
-    'Projects': '/work',
+    'Projects': '/experience',
     'Contact': '/book',
     'Resume': '/resume',
     'Noerax': 'https://noerax.com',

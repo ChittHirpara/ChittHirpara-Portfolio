@@ -366,7 +366,7 @@ export default function HeroSection() {
                 >
                     {/* Left: Explore Work */}
                     <Link
-                        to="/work"
+                        to="/experience"
                         className="inline-flex items-center gap-3 group w-fit"
                     >
                         <span className="w-8 h-8 rounded-full border border-[#090a0b]/25 group-hover:border-[#02d2e3] group-hover:bg-[#02d2e3]/10 flex items-center justify-center transition-all duration-200">

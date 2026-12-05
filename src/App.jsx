@@ -1,5 +1,5 @@
-import { lazy, Suspense, useState, useEffect } from 'react'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import Lenis from '@studio-freight/lenis'
 import gsap from 'gsap'
@@ -34,7 +34,8 @@ function AnimatedRoutes() {
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<PageTransition><Home /></PageTransition>} />
           <Route path="/about" element={<PageTransition><About /></PageTransition>} />
-          <Route path="/work" element={<PageTransition><Work /></PageTransition>} />
+          <Route path="/experience" element={<PageTransition><Work /></PageTransition>} />
+          <Route path="/work" element={<Navigate to="/experience" replace />} />
           <Route path="/links" element={<PageTransition><Links /></PageTransition>} />
           <Route path="/guestbook" element={<PageTransition><Guestbook /></PageTransition>} />
           <Route path="/labs" element={<PageTransition><Labs /></PageTransition>} />
@@ -50,13 +51,12 @@ function AnimatedRoutes() {
 
 function App() {
   const [loading, setLoading] = useState(true)
+  const handlePreloaderComplete = useCallback(() => setLoading(false), [])
 
-  // Quick fix: Set a CSS variable globally for the Lenis scroll if needed, 
-  // but mostly we want to ensure the scrollbar is hidden during load
+  // Lock body scroll only while preloader is visible
   useEffect(() => {
-    if (loading) {
-      document.body.style.overflow = 'hidden'
-    } else {
+    document.body.style.overflow = loading ? 'hidden' : 'auto'
+    return () => {
       document.body.style.overflow = 'auto'
     }
   }, [loading])
@@ -64,8 +64,7 @@ function App() {
   // Global Smooth Scroll (Lenis) Context Setup
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
-    
-    // Instantiate Singleton Lenis
+
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -74,23 +73,19 @@ function App() {
       touchMultiplier: 2,
     })
 
-    // Connect Lenis to GSAP ScrollTrigger
     lenis.on('scroll', ScrollTrigger.update)
 
-    // Sync GSAP ticker with Lenis requestAnimationFrame
-    gsap.ticker.add((time) => {
+    const updateLenis = (time) => {
       lenis.raf(time * 1000)
-    })
+    }
 
-    // Prevent GSAP's own lag smoothing from fighting Lenis
+    gsap.ticker.add(updateLenis)
     gsap.ticker.lagSmoothing(0)
-
-    // Ensure we scroll to top manually on load if needed
     window.scrollTo(0, 0)
 
     return () => {
-      // Complete cleanup so we don't leak timers
-      gsap.ticker.remove((time) => lenis.raf(time * 1000))
+      gsap.ticker.remove(updateLenis)
+      lenis.off('scroll', ScrollTrigger.update)
       lenis.destroy()
     }
   }, [])
@@ -99,7 +94,7 @@ function App() {
     <BrowserRouter>
       <AnimatePresence mode="wait">
         {loading ? (
-          <Preloader key="preloader" onComplete={() => setLoading(false)} />
+          <Preloader key="preloader" onComplete={handlePreloaderComplete} />
         ) : (
           <motion.div 
             key="routes"

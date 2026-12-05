@@ -40,6 +40,7 @@ export function AnimatedCounter({ target, label, suffix = '', prefix = '' }) {
 
 export default function CombatRecordHUD() {
     const cardRef = useRef(null)
+    const rafRef = useRef(null)
     const x = useMotionValue(0)
     const y = useMotionValue(0)
 
@@ -52,17 +53,19 @@ export default function CombatRecordHUD() {
     const glareX = useTransform(mouseXSpring, [-0.5, 0.5], ["0%", "100%"])
     const glareY = useTransform(mouseYSpring, [-0.5, 0.5], ["0%", "100%"])
 
+    useEffect(() => () => {
+        if (rafRef.current) cancelAnimationFrame(rafRef.current)
+    }, [])
+
     const handleMouseMove = (e) => {
         if (!cardRef.current) return
-        // Throttle via rAF — only process one event per frame
-        if (handleMouseMove._rafId) cancelAnimationFrame(handleMouseMove._rafId)
-        handleMouseMove._rafId = requestAnimationFrame(() => {
+        if (rafRef.current) cancelAnimationFrame(rafRef.current)
+        const { clientX, clientY } = e
+        rafRef.current = requestAnimationFrame(() => {
             const rect = cardRef.current?.getBoundingClientRect()
             if (!rect) return
-            const xPct = (e.clientX - rect.left) / rect.width - 0.5
-            const yPct = (e.clientY - rect.top) / rect.height - 0.5
-            x.set(xPct)
-            y.set(yPct)
+            x.set((clientX - rect.left) / rect.width - 0.5)
+            y.set((clientY - rect.top) / rect.height - 0.5)
         })
     }
 

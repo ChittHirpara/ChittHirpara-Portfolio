@@ -1,6 +1,6 @@
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls, Environment } from '@react-three/drei'
-import { useRef, useEffect, useState } from 'react'
+import { useRef } from 'react'
 import * as THREE from 'three'
 import ErrorBoundary from './ErrorBoundary'
 

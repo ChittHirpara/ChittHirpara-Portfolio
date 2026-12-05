@@ -1,9 +1,8 @@
-import { useRef, useState, useEffect, Suspense } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
-import { Environment } from '@react-three/drei'
+import { lazy, Suspense, useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import * as THREE from 'three'
 import ErrorBoundary from './ErrorBoundary'
+
+const MedusaJellyfishCanvas = lazy(() => import('./MedusaJellyfishCanvas'))
 
 const skills = [
     // Languages
@@ -41,84 +40,20 @@ const skills = [
     { name: 'Vercel', logo: 'https://cdn.simpleicons.org/vercel/ffffff' },
     { name: 'Netlify', logo: 'https://cdn.simpleicons.org/netlify/00C7B7' },
     { name: 'AWS', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg' },
+    // Mobile Development
+    { name: 'React Native', logo: 'https://cdn.simpleicons.org/react/61DAFB' },
+    { name: 'Expo', logo: 'https://cdn.simpleicons.org/expo/ffffff' },
+    {
+        name: 'Mobile Development',
+        logo: "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338BDF8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='2' width='12' height='20' rx='2.5'/%3E%3Cline x1='12' y1='18' x2='12.01' y2='18'/%3E%3C/svg%3E",
+    },
     // Other
     { name: 'Zustand', logo: 'https://cdn.simpleicons.org/react/8B5CF6' },
-    { name: 'Expo', logo: 'https://cdn.simpleicons.org/expo/ffffff' },
     { name: 'Clerk', logo: 'https://cdn.simpleicons.org/clerk/6C47FF' },
 ]
 
-function GlossySculpture({ scrollProgress }) {
-    const groupRef = useRef()
-    const breathingRef = useRef(0)
-
-    useFrame((state, delta) => {
-        if (!groupRef.current) return
-
-        // Scroll-driven rotation - more responsive
-        const scrollValue = scrollProgress ? scrollProgress.get() : 0
-        const targetRotationY = scrollValue * Math.PI * 3
-        const targetRotationX = Math.sin(scrollValue * Math.PI) * 0.4
-
-        // Smooth lerp
-        groupRef.current.rotation.y += (targetRotationY - groupRef.current.rotation.y) * 0.05
-        groupRef.current.rotation.x += (targetRotationX - groupRef.current.rotation.x) * 0.05
-
-        // Ultra-slow breathing
-        breathingRef.current += delta * 0.12
-        const breathScale = 1 + Math.sin(breathingRef.current) * 0.012
-        groupRef.current.scale.setScalar(breathScale * 0.5)
-    })
-
-    return (
-        <group ref={groupRef} scale={0.5}>
-            {/* Primary Torus Knot - Large outer */}
-            <mesh>
-                <torusKnotGeometry args={[1.2, 0.35, 64, 24, 2, 3]} />
-                <meshPhysicalMaterial
-                    color="#080810"
-                    metalness={0.98}
-                    roughness={0.02}
-                    clearcoat={1}
-                    clearcoatRoughness={0.03}
-                    reflectivity={1}
-                    envMapIntensity={3.5}
-                />
-            </mesh>
-
-            {/* Secondary Knot - Medium, rotated */}
-            <mesh rotation={[Math.PI / 3, Math.PI / 5, Math.PI / 6]} scale={0.75}>
-                <torusKnotGeometry args={[1.1, 0.28, 48, 20, 3, 5]} />
-                <meshPhysicalMaterial
-                    color="#0a0a18"
-                    metalness={0.96}
-                    roughness={0.04}
-                    clearcoat={1}
-                    clearcoatRoughness={0.05}
-                    reflectivity={1}
-                    envMapIntensity={3}
-                />
-            </mesh>
-
-            {/* Inner Knot - Smaller, different weave */}
-            <mesh rotation={[Math.PI / 6, Math.PI / 4, 0]} scale={0.55}>
-                <torusKnotGeometry args={[1.0, 0.22, 32, 16, 5, 7]} />
-                <meshPhysicalMaterial
-                    color="#0c0c1a"
-                    metalness={0.94}
-                    roughness={0.06}
-                    clearcoat={1}
-                    clearcoatRoughness={0.08}
-                    reflectivity={1}
-                    envMapIntensity={2.5}
-                />
-            </mesh>
-        </group>
-    )
-}
-
 export default function SkillsetShowcase() {
     const sectionRef = useRef(null)
-    const [isVisible, setIsVisible] = useState(true)
     const { scrollYProgress } = useScroll({
         target: sectionRef,
         offset: ['start end', 'end start'],
@@ -126,21 +61,6 @@ export default function SkillsetShowcase() {
 
     const opacity = useTransform(scrollYProgress, [0, 0.15, 0.85, 1], [0.3, 1, 1, 0.3])
     const y = useTransform(scrollYProgress, [0, 0.3], [30, 0])
-
-    useEffect(() => {
-        const el = sectionRef.current
-        if (!el) return
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    setIsVisible(true)
-                }
-            },
-            { rootMargin: '800px 0px 800px 0px' }
-        )
-        observer.observe(el)
-        return () => observer.disconnect()
-    }, [])
 
     return (
         <motion.section
@@ -152,69 +72,16 @@ export default function SkillsetShowcase() {
             <div className="absolute inset-0 noise-texture opacity-5" />
             <div className="absolute inset-0 opacity-60" style={{ background: 'radial-gradient(circle, transparent 0%, transparent 50%, black 100%)' }} />
 
+            {/* Open Full-Width Interactive 3D Medusa JF-4 Stage (no box clipping) */}
+            <div className="relative z-10 w-full">
+                <ErrorBoundary>
+                    <Suspense fallback={<div className="w-full h-[360px] sm:h-[410px] lg:h-[450px]" />}>
+                        <MedusaJellyfishCanvas scrollProgress={scrollYProgress} />
+                    </Suspense>
+                </ErrorBoundary>
+            </div>
+
             <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
-                {/* 3D Sculpture */}
-                <div className="h-[380px] sm:h-[420px] lg:h-[460px] mb-0">
-                    {isVisible ? (
-                        <ErrorBoundary>
-                            <Suspense fallback={
-                                <div className="w-full h-full flex items-center justify-center">
-                                    <div className="w-24 h-24 rounded-full border border-white/10 animate-pulse" />
-                                </div>
-                            }>
-                                <Canvas
-                                    camera={{ position: [0, 0, 5], fov: 50 }}
-                                    dpr={[1, 1]}
-                                    gl={{
-                                        antialias: false,
-                                        alpha: true,
-                                        powerPreference: 'high-performance',
-                                        preserveDrawingBuffer: false,
-                                        failIfMajorPerformanceCaveat: false,
-                                        toneMapping: THREE.ACESFilmicToneMapping,
-                                        toneMappingExposure: 1.2,
-                                    }}
-                                    onCreated={({ gl }) => {
-                                        gl.domElement.addEventListener('webglcontextlost', (e) => {
-                                            e.preventDefault()
-                                        }, false)
-                                        gl.domElement.addEventListener('webglcontextrestored', () => {
-                                            gl.setSize(gl.domElement.width, gl.domElement.height)
-                                        }, false)
-                                    }}
-                                >
-                                    {/* Ambient base light */}
-                                    <ambientLight intensity={0.2} />
-
-                                    {/* Key light (strong specular) */}
-                                    <directionalLight position={[5, 5, 5]} intensity={2} />
-
-                                    {/* Rim lights for edge definition */}
-                                    <directionalLight position={[-5, 3, -5]} intensity={1} color="#4a90e2" />
-                                    <directionalLight position={[3, -3, -5]} intensity={0.8} color="#ff6b6b" />
-
-                                    {/* Top spotlight for bloom */}
-                                    <spotLight
-                                        position={[0, 8, 0]}
-                                        intensity={2}
-                                        angle={0.4}
-                                        penumbra={1}
-                                        castShadow
-                                    />
-
-                                    <GlossySculpture scrollProgress={scrollYProgress} />
-
-                                    {/* Exact preview HDR environment - served locally with zero network failure */}
-                                    <Environment files="/potsdamer_platz_1k.hdr" background={false} />
-                                </Canvas>
-                            </Suspense>
-                        </ErrorBoundary>
-                    ) : (
-                        <div className="w-full h-full flex items-center justify-center">
-                            <div className="w-24 h-24 rounded-full border border-white/10 animate-pulse" />
-                        </div>
-                    )}
-                </div>
 
                 {/* Typography Block */}
                 <motion.div
@@ -263,6 +130,8 @@ export default function SkillsetShowcase() {
                                 <img
                                     src={skill.logo}
                                     alt={skill.name}
+                                    loading="lazy"
+                                    decoding="async"
                                     className="w-5 h-5 object-contain flex-shrink-0"
                                     onError={(e) => { e.target.style.display = 'none' }}
                                 />

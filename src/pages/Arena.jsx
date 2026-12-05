@@ -213,11 +213,12 @@ function OfflineCard({ hack, index }) {
 
     return (
         <motion.div
+            id={`arena-hack-${hack.id}`}
             initial={{ opacity: 0, y: 60 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.8, delay: index * 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="group will-change-transform" // added will-change layer isolate
+            className="group will-change-transform scroll-mt-24" // added will-change layer isolate
         >
             <div className={`flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-0 rounded-3xl overflow-hidden border border-white/[0.06] bg-[#0d0d0d] hover:border-white/[0.12] transition-all duration-500`}>
                 {/* Photo */}
@@ -411,8 +412,12 @@ function OnlineCard({ hack, index }) {
 // ─── Main Arena Page ─────────────────────────────────────────────
 export default function Arena() {
     const [modalOpen, setModalOpen] = useState(false)
-    
-    
+
+    const podiumHonors = [
+        { hackId: 6, rank: '2nd Place', event: 'ElectroSphere 2K26' },
+        { hackId: 5, rank: 'Top 4', event: 'Hack the Tank 3.0' },
+        { hackId: 7, rank: 'Finalist (1,180 Teams)', event: 'innoVAltion 48H' },
+    ]
 
     return (
         <div className="relative bg-black min-h-screen">
@@ -422,73 +427,112 @@ export default function Arena() {
 
             <Navbar />
 
-            {/* ═══ HERO ═══ */}
-            <section className="relative min-h-[85vh] flex flex-col items-center justify-center px-6 overflow-hidden">
-                {/* Background glow */}
-                <div className="absolute inset-0 pointer-events-none">
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-500/[0.04] rounded-full blur-[150px]" />
-                    <div className="absolute top-1/3 left-1/4 w-[300px] h-[300px] bg-purple-500/[0.03] rounded-full blur-[120px]" />
+            {/* ═══ HERO — Pure Editorial Luxury ═══ */}
+            <section className="relative min-h-[78vh] flex flex-col items-center justify-center px-6 pt-28 pb-12 overflow-hidden bg-black">
+                {/* Subtle studio light depth */}
+                <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+                    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(0,0,0,0.55)_100%)]" />
+                    <div className="absolute top-[44%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[340px] bg-gradient-to-r from-orange-500/[0.08] via-amber-500/[0.05] to-rose-500/[0.07] rounded-full blur-[140px]" />
+                    <div className="absolute top-[38%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[220px] bg-white/[0.025] rounded-full blur-[100px]" />
                 </div>
 
-                {/* Label */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 1, delay: 0.3 }}
-                    className="flex items-center gap-3 mb-8"
-                >
-                    <div className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
-                    <span className="text-[10px] font-bold tracking-[0.3em] text-gray-500 uppercase">
-                        Hackathon Arena
-                    </span>
-                    <div className="w-8 h-px bg-gray-700" />
-                </motion.div>
-
-                {/* Headline */}
-                <motion.h1
-                    initial={{ opacity: 0, y: 40 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 1.2, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-6xl md:text-8xl lg:text-[9rem] font-bold tracking-tighter text-center leading-[0.85]"
-                >
-                    BUILT
-                    <br />
-                    <span className="font-serif italic bg-gradient-to-r from-orange-400 via-orange-500 to-red-500 bg-clip-text text-transparent">
-                        under pressure.
-                    </span>
-                </motion.h1>
-
-                {/* Subtext */}
-                <motion.p
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 1, delay: 1 }}
-                    className="text-gray-500 text-sm md:text-base max-w-lg text-center mt-8 leading-relaxed"
-                >
-                    48 hours. Zero excuses. From idea to deployment — every hackathon
-                    is a sprint to prove what's possible.
-                </motion.p>
-
-                {/* Scroll indicator */}
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 1.5 }}
-                    className="absolute bottom-12 flex flex-col items-center gap-2"
-                >
-                    <span className="text-[9px] tracking-[0.3em] text-gray-600 uppercase">Scroll</span>
+                <div className="relative z-10 text-center max-w-6xl mx-auto">
+                    {/* Minimal Eyebrow */}
                     <motion.div
-                        animate={{ y: [0, 8, 0] }}
-                        transition={{ duration: 1.5, repeat: Infinity }}
-                        className="w-px h-8 bg-gradient-to-b from-gray-600 to-transparent"
-                    />
-                </motion.div>
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.7, delay: 0.1 }}
+                        className="inline-flex items-center gap-3 mb-7"
+                    >
+                        <span className="h-px w-8 bg-white/15" />
+                        <span className="text-[10px] md:text-[11px] uppercase tracking-[0.42em] text-gray-500 font-light">
+                            Hackathon Arena
+                        </span>
+                        <span className="h-px w-8 bg-white/15" />
+                    </motion.div>
+
+                    {/* Giant Condensed Uppercase + Playfair Italic Contrast */}
+                    <h1
+                        className="text-[17vw] sm:text-[13vw] md:text-[10.5vw] lg:text-[8.8rem] font-black tracking-tighter leading-[0.84] text-[#EDEDED] overflow-hidden"
+                        style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}
+                    >
+                        <span className="flex justify-center overflow-hidden">
+                            {'BUILT'.split('').map((char, idx) => (
+                                <motion.span
+                                    key={`built-${idx}`}
+                                    className="block"
+                                    initial={{ y: '100%' }}
+                                    animate={{ y: 0 }}
+                                    transition={{
+                                        duration: 0.95,
+                                        ease: [0.22, 1, 0.36, 1],
+                                        delay: 0.08 + idx * 0.045,
+                                    }}
+                                >
+                                    {char}
+                                </motion.span>
+                            ))}
+                        </span>
+                    </h1>
+
+                    <motion.div
+                        initial={{ opacity: 0, y: 18 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 1, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                        className="-mt-1 sm:-mt-2 mb-7"
+                    >
+                        <span
+                            className="block text-[11.5vw] sm:text-[8.8vw] md:text-[6.8vw] lg:text-[5.9rem] italic font-light leading-[0.96] tracking-tight bg-gradient-to-r from-[#ffe6d0] via-orange-400 to-rose-500 bg-clip-text text-transparent"
+                            style={{ fontFamily: 'Playfair Display, Georgia, serif' }}
+                        >
+                            under pressure.
+                        </span>
+                    </motion.div>
+
+                    {/* Editorial Subtext */}
+                    <motion.p
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.7, delay: 0.45 }}
+                        className="text-gray-400 text-xs sm:text-sm md:text-base max-w-lg mx-auto leading-relaxed font-light"
+                    >
+                        48 hours. Zero excuses. From idea to deployment — every sprint is a proving ground built to ship what’s possible.
+                    </motion.p>
+
+                    {/* Whisper-Quiet Inline Podium Honors (zero box clutter) */}
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.7, delay: 0.6 }}
+                        className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] sm:text-xs text-gray-500"
+                    >
+                        {podiumHonors.map((item, idx) => (
+                            <span key={item.event} className="inline-flex items-center gap-5">
+                                <button
+                                    type="button"
+                                    onClick={() =>
+                                        document
+                                            .getElementById(`arena-hack-${item.hackId}`)
+                                            ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+                                    }
+                                    className="inline-flex items-center gap-2 hover:text-white transition-colors cursor-pointer"
+                                >
+                                    <span className="text-orange-400/90 font-medium">{item.rank}</span>
+                                    <span className="text-gray-400">{item.event}</span>
+                                </button>
+                                {idx < podiumHonors.length - 1 && (
+                                    <span className="w-1 h-1 rounded-full bg-white/15 hidden sm:inline-block" />
+                                )}
+                            </span>
+                        ))}
+                    </motion.div>
+                </div>
             </section>
 
-            {/* ═══ STATS BAR ═══ */}
-            <section className="relative py-20 px-6 border-y border-white/[0.04]">
+            {/* ═══ COMPACT STATS BAR ═══ */}
+            <section className="relative py-10 sm:py-12 px-6 border-y border-white/[0.05]">
                 <div className="max-w-5xl mx-auto">
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                         <AnimatedCounter target={11} label="Events & Arenas" />
                         <AnimatedCounter target={7} label="Offline Events" />
                         <AnimatedCounter target={4} label="Online Events" />
@@ -498,7 +542,7 @@ export default function Arena() {
             </section>
 
             {/* ═══ SECTION DIVIDER: OFFLINE ═══ */}
-            <section className="relative py-24 px-6">
+            <section className="relative pt-14 pb-12 px-6">
                 <div className="max-w-7xl mx-auto text-center">
                     <motion.p
                         className="text-[10px] font-bold tracking-[0.3em] text-gray-500 uppercase mb-4"

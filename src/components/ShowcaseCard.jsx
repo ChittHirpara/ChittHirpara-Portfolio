@@ -1,239 +1,344 @@
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
-import { useRef } from 'react'
+import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
+
+function PhoneChrome({ children, floatDelay = 0, offsetClass = '', isActive, onSelect, label }) {
+    return (
+        <motion.div
+            onClick={onSelect}
+            role="button"
+            tabIndex={0}
+            aria-label={label}
+            onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    onSelect()
+                }
+            }}
+            animate={{
+                y: isActive ? [-6, -11, -6] : [0, -5, 0],
+                scale: isActive ? 1.03 : 1,
+            }}
+            transition={{
+                y: { duration: 3.8, delay: floatDelay, repeat: Infinity, ease: 'easeInOut' },
+                scale: { type: 'spring', stiffness: 260, damping: 22 },
+            }}
+            whileHover={{ y: -10, scale: 1.04 }}
+            className={`relative w-[104px] sm:w-[130px] lg:w-[142px] h-[206px] sm:h-[244px] lg:h-[260px] rounded-[20px] sm:rounded-[24px] p-[3.5px] sm:p-[4.5px] bg-[#16181d] border transition-colors duration-300 cursor-pointer flex-shrink-0 focus:outline-none ${offsetClass} ${
+                isActive
+                    ? 'border-blue-400/70 shadow-[0_20px_45px_rgba(37,99,235,0.28)]'
+                    : 'border-white/20 shadow-[0_16px_38px_rgba(0,0,0,0.75)] hover:border-white/40'
+            }`}
+        >
+            {/* Outer Phone Frame Screen (Crisp Light Editorial iOS Canvas) */}
+            <div className="relative w-full h-full rounded-[17px] sm:rounded-[20px] bg-[#fafafa] text-[#111318] overflow-hidden flex flex-col justify-between">
+                {/* Status Bar + Dynamic Island */}
+                <div className="relative flex items-center justify-between px-2.5 pt-1.5 text-[6px] font-bold text-[#111] shrink-0">
+                    <span>9:41</span>
+                    <div className="w-8 sm:w-10 h-[7px] sm:h-[8.5px] rounded-full bg-black mx-auto" />
+                    <div className="flex items-center gap-[2px]">
+                        <span className="w-1 h-1 rounded-full bg-[#111]" />
+                        <span className="w-2.5 h-[5px] rounded-[1px] bg-[#111]" />
+                    </div>
+                </div>
+
+                {/* Inner Screen Content */}
+                <div className="flex-1 flex flex-col justify-between overflow-hidden px-2 pt-1.5 pb-1.5">
+                    {children}
+                </div>
+            </div>
+        </motion.div>
+    )
+}
+
+function FloatingBottomDock({ activeDot = 0 }) {
+    return (
+        <div className="mt-auto mx-auto w-[92%] rounded-full bg-[#111317] px-2 py-1 flex items-center justify-between shadow-md">
+            <span className={`w-1.5 h-1.5 rounded-full ${activeDot === 0 ? 'bg-white' : 'bg-white/40'}`} />
+            <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+            <span className="w-4 h-4 rounded-full bg-[#2563eb] text-white text-[9px] font-bold grid place-items-center shadow">
+                +
+            </span>
+            <span className={`w-1.5 h-1.5 rounded-full ${activeDot === 1 ? 'bg-white' : 'bg-white/40'}`} />
+            <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+        </div>
+    )
+}
 
 export default function ShowcaseCard() {
-    const cardRef = useRef(null)
-    const x = useMotionValue(0)
-    const y = useMotionValue(0)
-    const mouseX = useSpring(x, { stiffness: 150, damping: 15 })
-    const mouseY = useSpring(y, { stiffness: 150, damping: 15 })
-    const rotateX = useTransform(mouseY, [-100, 100], [3, -3])
-    const rotateY = useTransform(mouseX, [-100, 100], [-3, 3])
+    const [activePhone, setActivePhone] = useState(1)
+    const [selectedPlan, setSelectedPlan] = useState(0)
+    const [isHovered, setIsHovered] = useState(false)
 
-    function handleMouseMove(e) {
-        if (!cardRef.current) return
-        const rect = cardRef.current.getBoundingClientRect()
-        x.set(e.clientX - rect.left - rect.width / 2)
-        y.set(e.clientY - rect.top - rect.height / 2)
-    }
-
-    function handleMouseLeave() {
-        x.set(0)
-        y.set(0)
-    }
+    // Subtle idle rotation of active spotlight + plan micro-toggle
+    useEffect(() => {
+        if (isHovered) return
+        const interval = setInterval(() => {
+            if (!document.hidden) {
+                setActivePhone((prev) => (prev + 1) % 3)
+            }
+        }, 3800)
+        return () => clearInterval(interval)
+    }, [isHovered])
 
     return (
         <div
-            ref={cardRef}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
             className="p-6 sm:p-8 min-h-[440px] relative overflow-hidden flex flex-col justify-between select-none"
         >
-            {/* Ambient Background Gradient Lighting */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-orange-500/15 via-rose-500/10 to-transparent rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-80 h-80 bg-gradient-to-tr from-cyan-500/10 via-blue-600/5 to-transparent rounded-full blur-3xl pointer-events-none" />
+            {/* Ambient Lighting */}
+            <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-blue-500/12 via-indigo-500/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute bottom-0 left-1/4 w-72 h-72 bg-gradient-to-tr from-violet-500/10 via-amber-400/5 to-transparent rounded-full blur-3xl pointer-events-none" />
             <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
 
-            {/* Top Header Row — Right aligned to preserve clearance for the center clock on desktop */}
-            <div className="relative z-10 text-right self-end max-w-full pl-0 sm:pl-20 lg:pl-32 mb-4">
+            {/* Top Header Row — Right aligned so top-left center clock never collides */}
+            <div className="relative z-20 text-right self-end max-w-full pl-0 sm:pl-24 lg:pl-36 mb-3">
                 <div className="flex items-center justify-end mb-2">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md shadow-sm">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md">
                         <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75" />
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-orange-400" />
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75" />
+                            <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-400" />
                         </span>
-                        <span className="text-[10px] font-mono font-bold tracking-[0.22em] text-orange-400/90 uppercase">
-                            CAREER TRAJECTORY
+                        <span className="text-[10px] font-mono font-bold tracking-[0.22em] text-blue-300 uppercase">
+                            MOBILE APPLICATIONS
                         </span>
                     </div>
                 </div>
 
                 <h3 className="text-2xl sm:text-[28px] lg:text-[30px] font-extrabold text-white tracking-tight leading-tight">
-                    Lead Software Engineer{' '}
-                    <span className="inline-block bg-gradient-to-r from-orange-400 via-amber-300 to-rose-400 bg-clip-text text-transparent">
-                        @ Noerax
+                    Native Apps{' '}
+                    <span className="font-serif italic bg-gradient-to-r from-blue-300 via-sky-300 to-violet-300 bg-clip-text text-transparent">
+                        Built Smooth
                     </span>
                 </h3>
 
-                <div className="flex items-center justify-end gap-2 text-xs text-gray-400 mt-1.5 font-medium">
-                    <span className="text-gray-500">Previously</span>
-                    <span className="w-1 h-1 rounded-full bg-gray-600" />
-                    <span className="text-gray-300">Software Developer @ Revoot</span>
-                </div>
+                <p className="text-xs text-gray-400 mt-1 font-medium">
+                    React Native • Expo • Cross-Platform iOS &amp; Android UI
+                </p>
             </div>
 
-            {/* Middle Section: Dual Bento Cards with 3D tilt */}
-            <motion.div
-                style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-                className="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-4 my-2"
-            >
-                {/* 1. CURRENT VENTURE: NOERAX */}
-                <motion.div
-                    whileHover={{ y: -4, scale: 1.015 }}
-                    transition={{ type: 'spring', stiffness: 350, damping: 22 }}
-                    className="relative p-5 sm:p-6 rounded-2xl bg-gradient-to-b from-white/[0.07] via-white/[0.03] to-white/[0.01] border border-white/[0.12] hover:border-orange-500/50 hover:shadow-[0_12px_32px_-8px_rgba(249,115,22,0.25)] transition-all duration-300 flex flex-col justify-between group overflow-hidden min-h-[200px]"
+            {/* 3 Staggered-Elevation Editorial iPhone Mockups */}
+            <div className="relative z-10 flex items-end justify-center gap-2.5 sm:gap-4 pt-3 pb-2 my-auto">
+                {/* PHONE 1 (Left, lower stagger): Cloud Hub & File Cards */}
+                <PhoneChrome
+                    floatDelay={0}
+                    offsetClass="translate-y-2 sm:translate-y-3"
+                    isActive={activePhone === 0}
+                    onSelect={() => setActivePhone(0)}
+                    label="Workspace Mobile App"
                 >
-                    {/* Top specular highlight */}
-                    <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/40 to-transparent pointer-events-none" />
-                    <div className="absolute -top-12 -right-12 w-32 h-32 bg-orange-500/10 rounded-full blur-2xl pointer-events-none group-hover:bg-orange-500/20 transition-all duration-500" />
-
                     <div>
-                        {/* Company Header */}
-                        <div className="flex items-center justify-between mb-3.5">
-                            <div className="flex items-center gap-3">
-                                <div className="w-11 h-11 rounded-xl bg-black border border-white/15 p-1.5 flex items-center justify-center shadow-lg group-hover:scale-105 group-hover:border-orange-500/50 transition-all duration-300 flex-shrink-0">
-                                    <img
-                                        src="/logos/noerax-icon.png"
-                                        alt="Noerax"
-                                        className="w-full h-full object-contain"
-                                        onError={(e) => {
-                                            e.target.style.display = 'none'
-                                            e.target.nextSibling.style.display = 'block'
-                                        }}
-                                    />
-                                    <span className="hidden text-white font-black text-sm">N</span>
-                                </div>
-                                <div>
-                                    <h4 className="text-base font-bold text-white group-hover:text-orange-400 transition-colors">
-                                        Noerax
-                                    </h4>
-                                    <p className="text-[11px] text-gray-400 font-medium">Lead Software Engineer</p>
+                        <div className="flex items-center justify-between mb-1.5">
+                            <div className="flex items-center gap-1">
+                                <span className="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-blue-500 to-indigo-500 inline-block" />
+                                <div className="leading-none">
+                                    <p className="text-[6.5px] font-bold text-[#111]">Hi, Chitt</p>
+                                    <p className="text-[5px] text-gray-400">Cloud Sync 75%</p>
                                 </div>
                             </div>
-                            <span className="px-2.5 py-1 text-[9px] font-extrabold tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 rounded-full uppercase flex items-center gap-1.5 shadow-[0_0_12px_rgba(16,185,129,0.18)]">
-                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                                ACTIVE
+                            <span className="w-3.5 h-3.5 rounded-full border border-gray-200 grid place-items-center text-[6px]">
+                                🔔
                             </span>
                         </div>
 
-                        {/* Description */}
-                        <p className="text-xs text-gray-300 leading-relaxed font-light mb-3">
-                            Architecting next-generation digital experiences, intelligent tools, and scalable web solutions.
+                        <p className="text-[9.5px] font-extrabold tracking-tight text-[#111] mb-1.5">
+                            Build With Expo
                         </p>
 
-                        {/* Skill Pills */}
-                        <div className="flex flex-wrap gap-1.5 mb-4">
-                            {['Next.js', 'System Arch', 'AI Tools', 'TypeScript'].map((tag) => (
-                                <span
-                                    key={tag}
-                                    className="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.07] text-[10px] text-gray-300 font-mono"
-                                >
-                                    {tag}
+                        {/* Search pill */}
+                        <div className="rounded-lg bg-white border border-gray-200/80 px-2 py-1 text-[5.5px] text-gray-400 mb-1.5 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+                            🔍 Search screens...
+                        </div>
+
+                        {/* Signature Lilac Purple Card */}
+                        <div className="rounded-xl bg-[#d8c4f8] p-1.5 mb-1.5">
+                            <p className="text-[6px] font-bold text-[#24163d] mb-1">Recent Modules</p>
+                            <div className="grid grid-cols-4 gap-1">
+                                {['#f97316', '#2563eb', '#ef4444', '#10b981'].map((bg, i) => (
+                                    <div key={i} className="rounded-md bg-white/90 py-1 grid place-items-center">
+                                        <span
+                                            className="w-2.5 h-2.5 rounded-full inline-block"
+                                            style={{ backgroundColor: bg }}
+                                        />
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Signature Butter Yellow Card */}
+                        <div className="rounded-xl bg-[#fef08a] p-1.5">
+                            <p className="text-[6.5px] font-bold text-[#3f3206]">Quick Links</p>
+                            <p className="text-[5px] text-[#5e4d12] leading-tight mt-0.5 mb-1">
+                                Live builds &amp; synced prototypes.
+                            </p>
+                            <div className="rounded-full bg-white px-2 py-0.5 flex items-center justify-between text-[5.5px] font-bold text-[#111]">
+                                <span>See All</span>
+                                <span className="w-2.5 h-2.5 rounded-full bg-[#111] text-white grid place-items-center text-[6px]">
+                                    →
                                 </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <FloatingBottomDock activeDot={0} />
+                </PhoneChrome>
+
+                {/* PHONE 2 (Center, mid height): Media / Albums & App Showcase */}
+                <PhoneChrome
+                    floatDelay={0.45}
+                    offsetClass="-translate-y-1 sm:-translate-y-1.5"
+                    isActive={activePhone === 1}
+                    onSelect={() => setActivePhone(1)}
+                    label="App Gallery Screen"
+                >
+                    <div>
+                        <div className="flex items-center justify-between mb-1.5">
+                            <span className="text-[7px] text-gray-500">←</span>
+                            <span className="text-[7.5px] font-bold text-[#111]">Apps Showcase</span>
+                            <span className="w-3" />
+                        </div>
+
+                        <div className="rounded-lg bg-gray-100 px-2 py-1 text-[5.5px] text-gray-400 mb-1.5">
+                            🔍 Search UI
+                        </div>
+
+                        {/* Blue / White Segmented Toggle */}
+                        <div className="grid grid-cols-2 gap-1 mb-1.5">
+                            <span className="rounded-full bg-[#2563eb] text-white text-[5.5px] font-bold py-0.5 text-center">
+                                Native
+                            </span>
+                            <span className="rounded-full bg-white border border-gray-200 text-gray-600 text-[5.5px] font-semibold py-0.5 text-center">
+                                Timeline
+                            </span>
+                        </div>
+
+                        {/* 2x2 Vibrant Card Grid */}
+                        <div className="grid grid-cols-2 gap-1.5">
+                            {[
+                                { title: 'FleetFlow', count: '60fps', grad: 'from-sky-400 to-blue-600' },
+                                { title: 'VaultPay', count: 'v2.1', grad: 'from-amber-400 to-orange-500' },
+                                { title: 'AgriTrace', count: 'Web3', grad: 'from-emerald-400 to-teal-600' },
+                                { title: 'PulseAI', count: 'Live', grad: 'from-violet-400 to-indigo-600' },
+                            ].map((tile) => (
+                                <div key={tile.title} className="space-y-0.5">
+                                    <div
+                                        className={`relative h-12 sm:h-14 rounded-lg bg-gradient-to-br ${tile.grad} p-1 flex items-start justify-end`}
+                                    >
+                                        <span className="px-1 py-[1px] rounded bg-white/90 text-[4.5px] font-bold text-[#111]">
+                                            {tile.count}
+                                        </span>
+                                    </div>
+                                    <p className="text-[5.5px] font-bold text-[#111] truncate">{tile.title}</p>
+                                </div>
                             ))}
                         </div>
                     </div>
 
-                    {/* Bottom Link */}
-                    <a
-                        href="https://noerax.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="pt-3 border-t border-white/[0.08] flex items-center justify-between text-[11px] group/link"
-                    >
-                        <span className="font-mono text-orange-400/90 group-hover/link:text-orange-300 transition-colors flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-orange-400/60" />
-                            noerax.com
-                        </span>
-                        <span className="text-gray-400 group-hover/link:text-white transition-colors flex items-center gap-1 font-medium">
-                            Active Venture
-                            <svg className="w-3.5 h-3.5 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
-                            </svg>
-                        </span>
-                    </a>
-                </motion.div>
+                    <FloatingBottomDock activeDot={1} />
+                </PhoneChrome>
 
-                {/* 2. PAST EXPERIENCE: REVOOT */}
-                <motion.div
-                    whileHover={{ y: -4, scale: 1.015 }}
-                    transition={{ type: 'spring', stiffness: 350, damping: 22 }}
-                    className="relative p-5 sm:p-6 rounded-2xl bg-gradient-to-b from-white/[0.04] via-white/[0.02] to-white/[0.005] border border-white/[0.08] hover:border-cyan-500/40 hover:shadow-[0_12px_32px_-8px_rgba(6,182,212,0.2)] transition-all duration-300 flex flex-col justify-between group overflow-hidden min-h-[200px]"
+                {/* PHONE 3 (Right, highest elevation): Interactive Plan / Deploy Flow */}
+                <PhoneChrome
+                    floatDelay={0.9}
+                    offsetClass="-translate-y-4 sm:-translate-y-6"
+                    isActive={activePhone === 2}
+                    onSelect={() => setActivePhone(2)}
+                    label="Checkout & Plan UI"
                 >
-                    {/* Top specular highlight */}
-                    <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent pointer-events-none" />
-                    <div className="absolute -top-12 -right-12 w-32 h-32 bg-cyan-500/5 rounded-full blur-2xl pointer-events-none group-hover:bg-cyan-500/15 transition-all duration-500" />
-
                     <div>
-                        {/* Company Header */}
-                        <div className="flex items-center justify-between mb-3.5">
-                            <div className="flex items-center gap-3">
-                                <div className="w-11 h-11 rounded-xl bg-[#0b1329] border border-white/15 p-2 flex items-center justify-center shadow-lg group-hover:scale-105 group-hover:border-cyan-500/50 transition-all duration-300 flex-shrink-0">
-                                    <img
-                                        src="/logos/revoot.png"
-                                        alt="Revoot"
-                                        className="w-full h-full object-contain"
-                                        onError={(e) => {
-                                            e.target.style.display = 'none'
-                                            e.target.nextSibling.style.display = 'block'
-                                        }}
-                                    />
-                                    <span className="hidden text-white font-black text-sm">R</span>
-                                </div>
-                                <div>
-                                    <h4 className="text-base font-bold text-white group-hover:text-cyan-400 transition-colors">
-                                        Revoot
-                                    </h4>
-                                    <p className="text-[11px] text-gray-400 font-medium">Software Developer</p>
-                                </div>
-                            </div>
-                            <span className="px-2.5 py-1 text-[9px] font-bold tracking-wider text-gray-400 bg-white/5 border border-white/10 rounded-full uppercase">
-                                FORMER
-                            </span>
+                        <div className="flex items-center justify-between mb-1">
+                            <span className="text-[7px] text-gray-500">←</span>
+                            <span className="text-[7px] font-bold text-[#111]">Deployment</span>
+                            <span className="w-3" />
                         </div>
 
-                        {/* Description */}
-                        <p className="text-xs text-gray-400 leading-relaxed font-light mb-3">
-                            Engineered core full-stack features, optimized application performance, and improved platform scale.
+                        {/* Stepper */}
+                        <p className="text-[5px] text-center text-gray-400 mb-1">1 of 3</p>
+                        <div className="flex items-center justify-center gap-2 mb-2">
+                            <span className="w-2.5 h-2.5 rounded-full bg-[#111] text-white text-[5px] grid place-items-center">
+                                ✓
+                            </span>
+                            <span className="h-[1px] w-4 bg-gray-300" />
+                            <span className="w-2.5 h-2.5 rounded-full border border-gray-400 bg-white" />
+                            <span className="h-[1px] w-4 bg-gray-300" />
+                            <span className="w-2.5 h-2.5 rounded-full border border-gray-300 bg-white" />
+                        </div>
+
+                        <p className="text-[8px] font-extrabold text-center text-[#111] leading-tight mb-2">
+                            Choose build target
                         </p>
 
-                        {/* Skill Pills */}
-                        <div className="flex flex-wrap gap-1.5 mb-4">
-                            {['Full-Stack', 'Node.js', 'REST APIs', 'Performance'].map((tag) => (
-                                <span
-                                    key={tag}
-                                    className="px-2 py-0.5 rounded-md bg-white/[0.03] border border-white/[0.06] text-[10px] text-gray-400 font-mono"
-                                >
-                                    {tag}
-                                </span>
-                            ))}
+                        {/* Interactive Plan Option Cards */}
+                        <div className="space-y-1">
+                            {[
+                                { label: 'Production', price: 'iOS + Android', badge: '60 FPS' },
+                                { label: 'Expo Go', price: 'Live OTA', badge: null },
+                                { label: 'SDK 52', price: 'Native API', badge: null },
+                            ].map((opt, idx) => {
+                                const picked = selectedPlan === idx
+                                return (
+                                    <div
+                                        key={opt.label}
+                                        onClick={(e) => {
+                                            e.stopPropagation()
+                                            setSelectedPlan(idx)
+                                        }}
+                                        className={`relative rounded-lg px-2 py-1 border text-left transition-colors ${
+                                            picked
+                                                ? 'border-[#2563eb] bg-blue-50/70'
+                                                : 'border-gray-200 bg-white'
+                                        }`}
+                                    >
+                                        {opt.badge && (
+                                            <span className="absolute -top-1.5 right-1.5 px-1.5 py-[1px] rounded-full bg-[#2563eb] text-white text-[4.5px] font-bold">
+                                                {opt.badge}
+                                            </span>
+                                        )}
+                                        <div className="flex items-center gap-1.5">
+                                            <span
+                                                className={`w-2 h-2 rounded-full border grid place-items-center ${
+                                                    picked ? 'border-[#2563eb]' : 'border-gray-300'
+                                                }`}
+                                            >
+                                                {picked && <span className="w-1 h-1 rounded-full bg-[#2563eb]" />}
+                                            </span>
+                                            <span className="text-[6px] font-bold text-[#111]">{opt.label}</span>
+                                        </div>
+                                        <p className="text-[5px] text-gray-500 pl-3.5">{opt.price}</p>
+                                    </div>
+                                )
+                            })}
                         </div>
                     </div>
 
-                    {/* Bottom Link */}
-                    <a
-                        href="https://app.revoot.in"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="pt-3 border-t border-white/[0.08] flex items-center justify-between text-[11px] group/link"
-                    >
-                        <span className="font-mono text-cyan-400/90 group-hover/link:text-cyan-300 transition-colors flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400/60" />
-                            app.revoot.in
-                        </span>
-                        <span className="text-gray-400 group-hover/link:text-white transition-colors flex items-center gap-1 font-medium">
-                            Prior Experience
-                            <svg className="w-3.5 h-3.5 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
-                            </svg>
-                        </span>
-                    </a>
-                </motion.div>
-            </motion.div>
+                    {/* Cobalt Blue Bottom CTA */}
+                    <div className="mt-auto rounded-lg bg-[#2563eb] py-1.5 text-center text-[6px] font-bold text-white shadow-sm">
+                        Ship to App Stores
+                    </div>
+                </PhoneChrome>
+            </div>
 
-            {/* Bottom Footer Quote */}
-            <div className="relative z-10 flex items-center justify-between pt-3 text-[11px] text-gray-500 border-t border-white/[0.06]">
-                <div className="flex items-center gap-2">
-                    <span className="text-orange-400 text-xs">✦</span>
-                    <span className="text-xs text-gray-300 font-medium tracking-wide">
-                        Architecting High-Performance Digital Experiences
-                    </span>
+            {/* Bottom Interactive Bar */}
+            <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 pt-3 text-[11px] text-gray-500 border-t border-white/[0.06]">
+                <div className="flex items-center gap-1.5">
+                    {['Workspace', 'Showcase', 'Deploy'].map((label, idx) => (
+                        <button
+                            key={label}
+                            type="button"
+                            onClick={() => setActivePhone(idx)}
+                            className={`px-3 py-1 rounded-full text-[10px] font-medium transition-all cursor-pointer ${
+                                idx === activePhone
+                                    ? 'bg-white text-black font-semibold shadow-sm'
+                                    : 'bg-white/[0.04] text-gray-400 hover:text-white hover:bg-white/[0.08]'
+                            }`}
+                        >
+                            {label}
+                        </button>
+                    ))}
                 </div>
-                <div className="flex items-center gap-2 text-[10px] font-mono text-gray-500 uppercase tracking-widest">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span>Ahmedabad, IN</span>
-                    <span className="text-gray-700">•</span>
-                    <span>IST (UTC+5:30)</span>
+                <div className="flex items-center gap-2 text-[10px] font-mono text-gray-400 uppercase tracking-widest">
+                    <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
+                    <span>React Native • Expo</span>
                 </div>
             </div>
         </div>

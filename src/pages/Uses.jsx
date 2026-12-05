@@ -1,6 +1,4 @@
-import { useEffect } from 'react'
 import { motion } from 'framer-motion'
-import Lenis from '@studio-freight/lenis'
 import Navbar from '../components/Navbar'
 import ClosingSection from '../components/ClosingSection'
 import SEO from '../components/SEO';

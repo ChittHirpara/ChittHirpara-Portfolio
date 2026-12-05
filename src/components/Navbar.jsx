@@ -1,18 +1,16 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { useTheme } from '../context/ThemeContext'
 
 export default function Navbar() {
-    const { isDark, toggleTheme } = useTheme()
     const [isMoreOpen, setIsMoreOpen] = useState(false)
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+    const [openMenuPath, setOpenMenuPath] = useState(null)
     const location = useLocation()
-
-    // Close mobile menu on route change
-    useEffect(() => {
-        setIsMobileMenuOpen(false)
-    }, [location.pathname])
+    const isMobileMenuOpen = openMenuPath === location.pathname
+    const setIsMobileMenuOpen = (next) => {
+        const open = typeof next === 'function' ? next(isMobileMenuOpen) : next
+        setOpenMenuPath(open ? location.pathname : null)
+    }
 
     // Prevent body scroll when mobile menu is open
     useEffect(() => {
@@ -26,7 +24,7 @@ export default function Navbar() {
     const navItems = [
         { name: 'Home', path: '/' },
         { name: 'About', path: '/about' },
-        { name: 'Work', path: '/work' },
+        { name: 'Experience', path: '/experience' },
         { name: 'Arena', path: '/arena' },
         { name: 'Resume', path: '/resume' },
         { name: 'Links', path: '/links' },
@@ -47,31 +45,23 @@ export default function Navbar() {
                 transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
             >
                 <div className="max-w-[1600px] mx-auto glass-nav rounded-full px-4 sm:px-8 py-3 sm:py-4 flex items-center justify-between">
-                    {/* Left: Logo + Subtitle */}
-                    <div className="flex items-center gap-3 sm:gap-5">
-                        <Link to="/" className="flex items-center gap-3">
-                            <motion.img
-                                src="/images/chitt-3.png"
-                                alt="Chitt Hirpara"
-                                className="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover block border-2 border-white/20"
-                                whileHover={{ scale: 1.05 }}
-                                transition={{ type: 'spring', stiffness: 400 }}
-                            />
-                            <span className="font-bold text-white text-sm sm:hidden">Chitt</span>
-                        </Link>
-                        <div className="hidden sm:flex flex-col">
-                            <span className="text-[10px] sm:text-xs font-semibold tracking-wider text-emerald-400 uppercase leading-tight">
-                                CREATIVE ENGINEER
-                            </span>
-                            <span className="text-[10px] sm:text-xs font-medium tracking-wider text-emerald-400/80 uppercase leading-tight">
-                                BUILDING THE FUTURE
-                            </span>
-                        </div>
-                    </div>
+                    {/* Left: Clean Minimal Brand Identity */}
+                    <Link to="/" className="flex items-center gap-3 group">
+                        <motion.img
+                            src="/images/chitt-3.png"
+                            alt="Chitt Hirpara"
+                            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover block border border-white/25"
+                            whileHover={{ scale: 1.05 }}
+                            transition={{ type: 'spring', stiffness: 400 }}
+                        />
+                        <span className="font-semibold text-white text-sm tracking-tight group-hover:text-white/85 transition-colors">
+                            Chitt Hirpara
+                        </span>
+                    </Link>
 
                     {/* Desktop Navigation Pills (lg screen) */}
                     <div className="hidden lg:flex items-center gap-1 bg-white/5 rounded-full p-1 border border-white/10">
-                        {navItems.map((item, index) => {
+                        {navItems.map((item) => {
                             const isActive = location.pathname === item.path
                             return (
                                 <Link key={item.name} to={item.path}>
@@ -138,27 +128,8 @@ export default function Navbar() {
                         </div>
                     </div>
 
-                    {/* Right Controls: Theme Toggle + CTA + Hamburger Button */}
+                    {/* Right Controls: CTA + Hamburger Button */}
                     <div className="flex items-center gap-2 sm:gap-3">
-                        {/* Theme Toggle */}
-                        <motion.button
-                            onClick={toggleTheme}
-                            aria-label="Toggle Theme"
-                            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors"
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                        >
-                            {isDark ? (
-                                <svg className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                                </svg>
-                            ) : (
-                                <svg className="w-4 h-4 sm:w-5 sm:h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                                </svg>
-                            )}
-                        </motion.button>
-
                         {/* Book a Call Button */}
                         <Link to="/book" className="hidden sm:block">
                             <motion.div

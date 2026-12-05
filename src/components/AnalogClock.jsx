@@ -5,7 +5,9 @@ export default function AnalogClock() {
     const [time, setTime] = useState(dayjs())
 
     useEffect(() => {
-        const interval = setInterval(() => setTime(dayjs()), 1000)
+        const interval = setInterval(() => {
+            if (!document.hidden) setTime(dayjs())
+        }, 1000)
         return () => clearInterval(interval)
     }, [])
 

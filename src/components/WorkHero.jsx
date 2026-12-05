@@ -13,46 +13,68 @@ export default function WorkHero() {
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_40%,rgba(255,255,255,0.08)_0%,transparent_60%)]" />
 
             <div className="relative z-10 text-center px-6 w-full max-w-7xl mx-auto">
-                {/* Giant MY WORKS headline */}
-                <h1 className="text-[20vw] md:text-[18vw] lg:text-[15vw] font-black tracking-tighter leading-[0.85] text-[#EDEDED] mb-16 overflow-hidden flex flex-wrap justify-center gap-[2vw]" style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}>
-                    <div className="flex">
-                        {"MY".split("").map((char, index) => (
+                {/* Giant condensed-weight EXPERIENCE & WORK headline matching AboutHero typography */}
+                <h1
+                    className="text-[13vw] md:text-[11.5vw] lg:text-[9.8vw] font-black tracking-tighter leading-[0.88] text-[#EDEDED] mb-12 overflow-hidden flex flex-col items-center justify-center gap-2 sm:gap-3"
+                    style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}
+                >
+                    <div className="flex overflow-hidden">
+                        {"EXPERIENCE".split("").map((char, index) => (
                             <motion.span
-                                key={`my-${index}`}
+                                key={`exp-${index}`}
                                 className="block"
                                 initial={{ y: "100%" }}
                                 animate={{ y: 0 }}
                                 transition={{
                                     duration: 1,
                                     ease: [0.22, 1, 0.36, 1],
-                                    delay: index * 0.05
+                                    delay: index * 0.04,
                                 }}
                             >
                                 {char}
                             </motion.span>
                         ))}
                     </div>
-                    <div className="flex">
-                        {"WORKS".split("").map((char, index) => (
-                            <motion.span
-                                key={`works-${index}`}
-                                className="block"
-                                initial={{ y: "100%" }}
-                                animate={{ y: 0 }}
-                                transition={{
-                                    duration: 1,
-                                    ease: [0.22, 1, 0.36, 1],
-                                    delay: 0.1 + (index * 0.05)
-                                }}
-                            >
-                                {char}
-                            </motion.span>
-                        ))}
+                    <div className="flex items-center justify-center gap-[2.8vw] overflow-hidden">
+                        <span className="flex">
+                            {"&".split("").map((char) => (
+                                <motion.span
+                                    key="amp"
+                                    className="block"
+                                    initial={{ y: "100%" }}
+                                    animate={{ y: 0 }}
+                                    transition={{
+                                        duration: 1,
+                                        ease: [0.22, 1, 0.36, 1],
+                                        delay: 0.25,
+                                    }}
+                                >
+                                    {char}
+                                </motion.span>
+                            ))}
+                        </span>
+                        <span className="flex">
+                            {"WORK".split("").map((char, index) => (
+                                <motion.span
+                                    key={`work-${index}`}
+                                    className="block"
+                                    initial={{ y: "100%" }}
+                                    animate={{ y: 0 }}
+                                    transition={{
+                                        duration: 1,
+                                        ease: [0.22, 1, 0.36, 1],
+                                        delay: 0.3 + index * 0.05,
+                                    }}
+                                >
+                                    {char}
+                                </motion.span>
+                            ))}
+                        </span>
                     </div>
                 </h1>
 
-                {/* Subtitle block */}
-                <div className="space-y-4">
+                {/* Subtitle block matching AboutHero */}
+                <div className="space-y-3">
                     {/* Small label */}
                     <motion.p
                         initial={{ opacity: 0 }}
