@@ -3,7 +3,6 @@ import Navbar from '../components/Navbar'
 import SEO from '../components/SEO'
 import ClosingSection from '../components/ClosingSection'
 
-
 const profile = {
     name: 'Chitt Hirpara',
     title: 'Full Stack Developer & AI Engineer',
@@ -88,12 +87,12 @@ export default function Resume() {
                     </span>
                 </motion.div>
 
-                {/* Rainbow Download Button */}
+                {/* Rainbow Download Button + Read Online PDF Action */}
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 1, delay: 1.5 }}
-                    className="mt-14"
+                    className="mt-14 flex flex-col sm:flex-row items-center gap-5"
                 >
                     <a
                         href="/resume/resume.pdf"
@@ -106,6 +105,15 @@ export default function Resume() {
                             </svg>
                             Download Resume
                         </span>
+                    </a>
+
+                    <a
+                        href="/resume/resume.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-6 py-3.5 rounded-full border border-white/15 bg-white/[0.03] text-xs font-mono uppercase tracking-[0.2em] text-gray-300 hover:border-white/30 hover:text-white transition-colors"
+                    >
+                        Read Online ↗
                     </a>
                 </motion.div>
             </section>

@@ -11,7 +11,6 @@ import {
     useTransform,
 } from 'framer-motion'
 import {
-    ArrowRight,
     Cable,
     ChartNoAxesColumnIncreasing,
     Cpu,
@@ -19,7 +18,6 @@ import {
     FlaskConical,
     Gauge,
     MousePointer2,
-    Play,
     Workflow,
 } from 'lucide-react'
 import './LabHero.css'
@@ -129,8 +127,6 @@ const COPY = {
     headline: ['Where wild ideas', 'become living', 'systems'],
     accentWord: 'fast.',
     body: 'My interactive R&D playground for testing AI agent loops, low-latency streaming pipelines, WebGL shaders, and unconventional product experiments.',
-    primaryCta: 'Explore Experiments',
-    secondaryCta: 'Open Micro-Tools',
 }
 
 const METRICS = [
@@ -1470,26 +1466,10 @@ function CoreVisual() {
     )
 }
 
-function FlipLabel({ children, className }) {
-    return (
-        <span className="n3-flip-box">
-            <span className={cn('n3-flip-face', className)}>{children}</span>
-            <span aria-hidden className={cn('n3-flip-face n3-flip-back', className)}>
-                {children}
-            </span>
-        </span>
-    )
-}
-
 const METRIC_ICONS = { flask: FlaskConical, cpu: Cpu, gauge: Gauge }
 const rise = (delay) => ({ style: { animationDelay: `${delay}s` } })
 
 function HeroCopy() {
-    const scrollTo = (id) => (e) => {
-        e.preventDefault()
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-    }
-
     return (
         <div className="flex flex-col justify-center">
             <p
@@ -1521,32 +1501,7 @@ function HeroCopy() {
                 {COPY.body}
             </p>
 
-            <div {...rise(0.38)} className="n3-rise mt-9 flex flex-wrap items-center gap-3.5">
-                <a
-                    href="#experiments"
-                    onClick={scrollTo('experiments')}
-                    className="n3-flip inline-flex h-13 items-center rounded-full bg-[#ff7a2f] px-7 text-[15px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(255,122,47,0.6)] transition-shadow hover:shadow-[0_14px_34px_-8px_rgba(255,122,47,0.75)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-14"
-                >
-                    <FlipLabel className="gap-2.5">
-                        {COPY.primaryCta}
-                        <ArrowRight className="size-4" strokeWidth={2} aria-hidden />
-                    </FlipLabel>
-                </a>
-                <a
-                    href="#micro-tools"
-                    onClick={scrollTo('micro-tools')}
-                    className="n3-flip inline-flex h-13 items-center rounded-full border border-white/15 bg-white/[0.04] px-6 text-[15px] font-medium text-white backdrop-blur-md transition-colors hover:border-white/30 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff7a2f] sm:h-14"
-                >
-                    <FlipLabel className="gap-3">
-                        <span className="grid size-5 place-items-center rounded-full border border-white/40">
-                            <Play className="size-2.5 fill-current" strokeWidth={0} aria-hidden />
-                        </span>
-                        {COPY.secondaryCta}
-                    </FlipLabel>
-                </a>
-            </div>
-
-            <dl {...rise(0.52)} className="n3-rise mt-10 grid grid-cols-3 gap-y-4 sm:flex sm:items-stretch lg:mt-16">
+            <dl {...rise(0.4)} className="n3-rise mt-10 grid grid-cols-3 gap-y-4 sm:flex sm:items-stretch lg:mt-14">
                 {METRICS.map(({ value, label, icon }, i) => {
                     const Icon = METRIC_ICONS[icon]
                     return (

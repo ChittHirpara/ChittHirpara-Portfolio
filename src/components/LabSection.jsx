@@ -47,10 +47,10 @@ const failureNotes = [
 
 // Micro-tools data
 const microTools = [
-    { name: 'Prompt Tokenizer', description: 'Visualize token breakdown for GPT models', link: '#' },
-    { name: 'Streaming Latency Tester', description: 'Measure chunk-by-chunk response times', link: '#' },
-    { name: 'JSON Diff Viewer', description: 'Compare nested structures visually', link: '#' },
-    { name: 'Regex Playground', description: 'Test patterns with real-time highlighting', link: '#' },
+    { name: 'Prompt Tokenizer', description: 'Visualize token breakdown for GPT models', status: 'In Progress' },
+    { name: 'Streaming Latency Tester', description: 'Measure chunk-by-chunk response times', status: 'In Progress' },
+    { name: 'JSON Diff Viewer', description: 'Compare nested structures visually', status: 'In Progress' },
+    { name: 'Regex Playground', description: 'Test patterns with real-time highlighting', status: 'In Progress' },
 ]
 
 // Status badge component
@@ -104,12 +104,12 @@ function ExperimentCard({ experiment, index }) {
                 </div>
 
                 {/* Hypothesis */}
-                <p className="text-sm text-gray-400 leading-relaxed mb-4">
+                <p className="text-sm text-gray-300 leading-relaxed mb-4">
                     {experiment.hypothesis}
                 </p>
 
                 {/* Footer */}
-                <div className="text-[10px] uppercase tracking-widest text-gray-600">
+                <div className="text-[10px] uppercase tracking-widest text-gray-400">
                     Last updated: {experiment.lastUpdated}
                 </div>
             </div>
@@ -128,9 +128,9 @@ function FailureNote({ note, index }) {
             className="flex items-start gap-4 py-3"
         >
             {/* Glowing dash */}
-            <span className="text-gray-600 select-none mt-0.5">—</span>
+            <span className="text-gray-400 select-none mt-0.5">—</span>
             {/* Note text */}
-            <p className="text-sm text-gray-500 leading-relaxed font-mono">
+            <p className="text-sm text-gray-300 leading-relaxed font-mono">
                 {note}
             </p>
         </motion.div>
@@ -140,27 +140,25 @@ function FailureNote({ note, index }) {
 // Micro-tool card
 function MicroToolCard({ tool, index }) {
     return (
-        <motion.a
-            href={tool.link}
+        <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: index * 0.08 }}
-            whileHover={{ scale: 1.02 }}
-            className="block p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-white/[0.12] transition-all group"
+            className="block p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] transition-colors"
         >
-            <div className="flex items-center justify-between mb-2">
-                <h4 className="text-sm font-medium text-white group-hover:text-blue-300 transition-colors">
+            <div className="flex items-center justify-between gap-2 mb-2">
+                <h4 className="text-sm font-medium text-white">
                     {tool.name}
                 </h4>
-                <span className="text-xs text-gray-600 group-hover:text-gray-400 transition-colors">
-                    Open →
+                <span className="shrink-0 text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/[0.06] border border-white/15 text-gray-300">
+                    {tool.status}
                 </span>
             </div>
-            <p className="text-xs text-gray-500 leading-relaxed">
+            <p className="text-xs text-gray-400 leading-relaxed">
                 {tool.description}
             </p>
-        </motion.a>
+        </motion.div>
     )
 }
 
@@ -207,7 +205,7 @@ export default function LabSection() {
                         whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
-                        className="text-xs uppercase tracking-[0.25em] text-gray-500 mb-8"
+                        className="text-xs uppercase tracking-[0.25em] text-gray-400 mb-8"
                     >
                         Active Experiments
                     </motion.h3>
@@ -226,12 +224,12 @@ export default function LabSection() {
                         whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
-                        className="text-xs uppercase tracking-[0.25em] text-gray-500 mb-6"
+                        className="text-xs uppercase tracking-[0.25em] text-gray-400 mb-6"
                     >
                         Failure Notes
                     </motion.h3>
 
-                    <div className="pl-2 border-l border-white/[0.06]">
+                    <div className="pl-3 border-l border-white/15">
                         {failureNotes.map((note, index) => (
                             <FailureNote key={index} note={note} index={index} />
                         ))}
@@ -245,7 +243,7 @@ export default function LabSection() {
                         whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
-                        className="text-xs uppercase tracking-[0.25em] text-gray-500 mb-8"
+                        className="text-xs uppercase tracking-[0.25em] text-gray-400 mb-8"
                     >
                         Micro-Tools From the Lab
                     </motion.h3>
