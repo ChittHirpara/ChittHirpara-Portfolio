@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import Navbar from '../components/Navbar'
 import WorkHero from '../components/WorkHero'
-import WorkExperienceSection from '../components/WorkExperienceSection'
+import ExperienceLanyardRail from '../components/ExperienceLanyardRail'
 import ProjectShowcase from '../components/ProjectShowcase'
 import GitHubActivitySection from '../components/GitHubActivitySection'
 import DecodingLogicSection from '../components/DecodingLogicSection'
@@ -30,8 +30,8 @@ export default function Work() {
             {/* Work Hero */}
             <WorkHero />
 
-            {/* Professional Work Experience Section */}
-            <WorkExperienceSection />
+            {/* Interactive Work Experience Lanyard Rail (3 Companies) */}
+            <ExperienceLanyardRail />
 
             {/* VENTURE SHOWCASE Section Divider */}
             <section id="venture-showcase" className="relative pt-14 pb-4 sm:pt-20 sm:pb-6 px-6 sm:px-12">

@@ -1,0 +1,261 @@
+/* Dark obsidian-ceramic palette & layout for /labs isometric hero */
+.n3-root {
+  --color-n3-page: #000000;
+  --color-n3-ink: #ffffff;
+  --color-n3-grey: #9ca3af;
+  --color-n3-line: rgba(255, 255, 255, 0.12);
+  --color-n3-accent: #ff7a2f;
+
+  --n3-gutter: 24px;
+  --n3-float: 10;
+  --n3-float-seconds: 6.5s;
+}
+
+@media (min-width: 640px) {
+  .n3-root {
+    --n3-gutter: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .n3-root {
+    --n3-gutter: 80px;
+  }
+}
+
+.n3-frame {
+  padding-left: var(--n3-gutter);
+  padding-right: var(--n3-gutter);
+}
+
+.n3-hero {
+  min-height: calc(100dvh - 88px);
+}
+
+@media (max-width: 1023px) {
+  .n3-hero {
+    min-height: 0;
+  }
+}
+
+/* Display heading fluid scale */
+.n3-h1 {
+  font-size: clamp(2.65rem, 1.35rem + 3.5vw, 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+/* Soft ember + cobalt depth glow on pure #000000 */
+.n3-bg {
+  background:
+    radial-gradient(ellipse 52% 62% at 73% 50%, rgba(255, 122, 47, 0.085) 0%, rgba(255, 122, 47, 0) 70%),
+    radial-gradient(ellipse 42% 48% at 68% 45%, rgba(96, 165, 250, 0.06) 0%, rgba(96, 165, 250, 0) 70%),
+    transparent;
+}
+
+.n3-halo {
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(255, 122, 47, 0.14), rgba(59, 130, 246, 0.04) 55%, rgba(0, 0, 0, 0));
+}
+
+/* Isometric diamond floor grid with cursor spotlight */
+.n3-floor,
+.n3-floor-lit {
+  --n3-floor-area: radial-gradient(ellipse 75% 80% at 72% 66%, #000 20%, transparent 100%);
+  --n3-floor-edges:
+    linear-gradient(to left, transparent 0%, #000 20%), linear-gradient(to top, transparent 0%, #000 24%);
+
+  -webkit-mask-image: var(--n3-floor-area), var(--n3-floor-edges);
+  mask-image: var(--n3-floor-area), var(--n3-floor-edges);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.n3-floor {
+  opacity: 0.48;
+}
+
+.n3-floor-spot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 380ms ease;
+  will-change: transform, opacity;
+  -webkit-mask-image: radial-gradient(closest-side, #000 0%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 0%, transparent 100%);
+}
+
+.n3-floor-lit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+[data-spot='on'] > .n3-floor-spot {
+  opacity: 0.85;
+}
+
+@media (max-width: 1023px) {
+  .n3-floor,
+  .n3-floor-lit {
+    --n3-floor-area: radial-gradient(ellipse 90% 60% at 50% 75%, #000 20%, transparent 100%);
+  }
+}
+
+.n3-fade-edge {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 14%);
+}
+
+@media (max-width: 1023px) {
+  .n3-fade-edge {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* 3D cube-flip button label hover */
+.n3-flip {
+  perspective: 600px;
+}
+
+.n3-flip-box {
+  --d: 0.75em;
+  display: inline-grid;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--d) * -1)) rotateX(0deg);
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.n3-flip-face {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  height: 1.5em;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.5em;
+  backface-visibility: hidden;
+  transform: translateZ(var(--d));
+}
+
+.n3-flip-back {
+  transform: rotateX(-90deg) translateZ(var(--d));
+}
+
+.n3-flip:hover .n3-flip-box,
+.n3-flip:focus-visible .n3-flip-box {
+  transform: translateZ(calc(var(--d) * -1)) rotateX(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .n3-flip-box {
+    transition: none;
+  }
+
+  .n3-flip:hover .n3-flip-box,
+  .n3-flip:focus-visible .n3-flip-box {
+    transform: translateZ(calc(var(--d) * -1));
+  }
+}
+
+.n3-dot {
+  box-shadow: 0 0 0 4px rgba(255, 122, 47, 0.16), 0 0 12px rgba(255, 122, 47, 0.55);
+}
+
+/* Entrance animations */
+.n3-rise {
+  animation: n3-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.n3-enter {
+  animation: n3-enter 1000ms cubic-bezier(0.22, 1, 0.36, 1) 180ms backwards;
+}
+
+@keyframes n3-rise {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+@keyframes n3-enter {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .n3-rise,
+  .n3-enter {
+    animation: none;
+  }
+}
+
+/* Continuous ambient core levitation and glowing seam breath */
+@keyframes n3-float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(var(--n3-float, 10) * -1px));
+  }
+}
+
+.n3-float {
+  animation: n3-float var(--n3-float-seconds, 6.5s) ease-in-out infinite alternate;
+}
+
+@keyframes n3-seam {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.n3-seam-pulse {
+  animation: n3-seam 4.4s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .n3-float,
+  .n3-seam-pulse {
+    animation: none;
+  }
+}
+
+/* Frosted obsidian stage cards for exploded view */
+.n3-stage-card {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.25em;
+  background: rgba(14, 15, 20, 0.84);
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.45),
+    0 16px 36px -14px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    background-color 300ms ease;
+}
+
+.n3-stage-card-lit {
+  border-color: rgba(255, 122, 47, 0.55);
+  background: rgba(20, 18, 22, 0.92);
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.45),
+    0 20px 42px -16px rgba(255, 122, 47, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+@container (max-width: 640px) {
+  .n3-stage-apps {
+    display: none;
+  }
+}

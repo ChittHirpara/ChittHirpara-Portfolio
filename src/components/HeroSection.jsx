@@ -401,12 +401,12 @@ export default function HeroSection() {
                             LINKEDIN
                         </a>
                         <a
-                            href="https://x.com/ChittHirpara"
+                            href="https://leetcode.com/u/ChittHirpara/"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-[#090a0b] hover:text-[#02d2e3] transition-colors duration-[150ms]"
                         >
-                            X
+                            LEETCODE
                         </a>
                     </div>
                 </div>

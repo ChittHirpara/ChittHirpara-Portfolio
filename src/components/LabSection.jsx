@@ -1,5 +1,4 @@
-import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { motion } from 'framer-motion'
 
 // Experiment data
 const experiments = [
@@ -166,11 +165,8 @@ function MicroToolCard({ tool, index }) {
 }
 
 export default function LabSection() {
-    const sectionRef = useRef(null)
-    const isInView = useInView(sectionRef, { once: true, amount: 0.1 })
-
     return (
-        <section ref={sectionRef} className="relative py-32 px-6 sm:px-12 lg:px-20 overflow-hidden">
+        <section className="relative py-20 px-6 sm:px-12 lg:px-20 overflow-hidden">
             {/* Blueprint grid texture */}
             <div
                 className="absolute inset-0 opacity-[0.015]"
@@ -204,45 +200,8 @@ export default function LabSection() {
             <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-transparent to-black/40 pointer-events-none" />
 
             <div className="relative z-10 max-w-6xl mx-auto">
-                {/* Section Header */}
-                <div className="text-center mb-20">
-                    <motion.p
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={isInView ? { opacity: 1, y: 0 } : {}}
-                        transition={{ duration: 0.8 }}
-                        className="text-[10px] uppercase tracking-[0.35em] text-gray-600 mb-6"
-                    >
-                        The Lab
-                    </motion.p>
-
-                    <motion.h2
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={isInView ? { opacity: 1, y: 0 } : {}}
-                        transition={{ duration: 0.9, delay: 0.1 }}
-                        className="text-4xl lg:text-5xl font-bold text-white leading-tight mb-2"
-                    >
-                        Where ideas are tested
-                    </motion.h2>
-
-                    <motion.h2
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={isInView ? { opacity: 1, y: 0 } : {}}
-                        transition={{ duration: 0.9, delay: 0.22 }}
-                        className="text-4xl lg:text-5xl font-light italic"
-                        style={{
-                            fontFamily: 'Playfair Display, Georgia, serif',
-                            background: 'linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%)',
-                            WebkitBackgroundClip: 'text',
-                            WebkitTextFillColor: 'transparent',
-                            backgroundClip: 'text',
-                        }}
-                    >
-                        before they exist.
-                    </motion.h2>
-                </div>
-
                 {/* Zone 1: Active Experiments */}
-                <div className="mb-24">
+                <div id="experiments" className="mb-24 scroll-mt-28">
                     <motion.h3
                         initial={{ opacity: 0 }}
                         whileInView={{ opacity: 1 }}
@@ -280,7 +239,7 @@ export default function LabSection() {
                 </div>
 
                 {/* Zone 3: Micro-Tools From the Lab */}
-                <div>
+                <div id="micro-tools" className="scroll-mt-28">
                     <motion.h3
                         initial={{ opacity: 0 }}
                         whileInView={{ opacity: 1 }}
