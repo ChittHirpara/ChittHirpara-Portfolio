@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function Preloader({ onComplete }) {
@@ -8,24 +8,45 @@ export default function Preloader({ onComplete }) {
   const [nibPos,        setNibPos]          = useState({ x: 0, y: 50 });
   const [showSub,       setShowSub]         = useState(false);
   const [inkSplats,     setInkSplats]       = useState([]);
-  const rafRef   = useRef(null);
-  const lastPRef = useRef(0);
+  const rafRef       = useRef(null);
+  const lastPRef     = useRef(0);
   const containerRef = useRef(null);
+  const timersRef    = useRef([]);
+  const doneRef     = useRef(false);
+
+  const finishIntro = useCallback(() => {
+    if (doneRef.current) return;
+    doneRef.current = true;
+    timersRef.current.forEach(clearTimeout);
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    onComplete();
+  }, [onComplete]);
 
   /* ─── Timeline ─────────────────────────────────────────── */
   useEffect(() => {
-    const t0 = setTimeout(() => setPhase(1), 500);
-    const t1 = setTimeout(() => setShowSub(true), 2600);
-    const t2 = setTimeout(() => setPhase(2), 3000);
-    const t3 = setTimeout(() => setPhase(3), 3600);
-    const t4 = setTimeout(() => onComplete(), 4400);
-    return () => [t0, t1, t2, t3, t4].forEach(clearTimeout);
-  }, [onComplete]);
+    timersRef.current = [
+      setTimeout(() => setPhase(1), 200),
+      setTimeout(() => setShowSub(true), 1600),
+      setTimeout(() => setPhase(2), 1950),
+      setTimeout(() => setPhase(3), 2400),
+      setTimeout(() => finishIntro(), 3000),
+    ];
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') finishIntro();
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      timersRef.current.forEach(clearTimeout);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [finishIntro]);
 
   /* ─── Writing animation ─────────────────────────────────── */
   useEffect(() => {
     if (phase !== 1) return;
-    const DURATION = 2400;
+    const DURATION = 1650;
     const start    = performance.now();
 
     // Smooth ease-in-out-cubic — natural pen motion, no artificial pauses
@@ -297,6 +318,18 @@ export default function Preloader({ onComplete }) {
               <span>2026</span>
             </motion.div>
           </div>
+
+          {/* ── Skip Intro button ── */}
+          <motion.button
+            type="button"
+            onClick={finishIntro}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.4, duration: 0.4 }}
+            className="absolute bottom-16 left-1/2 -translate-x-1/2 z-40 px-4 py-1.5 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/30 text-[10px] font-mono uppercase tracking-[0.25em] text-white/60 hover:text-white transition-colors cursor-pointer"
+          >
+            Skip Intro →
+          </motion.button>
 
           {/* ── Bottom status bar ── */}
           <motion.div

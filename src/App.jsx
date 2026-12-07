@@ -49,9 +49,29 @@ function AnimatedRoutes() {
   )
 }
 
+const INTRO_STORAGE_KEY = 'chitt_portfolio_intro_seen'
+
+function shouldShowPreloader() {
+  try {
+    if (typeof window === 'undefined') return false
+    if (window.location.pathname !== '/') return false
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
+    return window.sessionStorage.getItem(INTRO_STORAGE_KEY) !== '1'
+  } catch {
+    return false
+  }
+}
+
 function App() {
-  const [loading, setLoading] = useState(true)
-  const handlePreloaderComplete = useCallback(() => setLoading(false), [])
+  const [loading, setLoading] = useState(shouldShowPreloader)
+  const handlePreloaderComplete = useCallback(() => {
+    try {
+      window.sessionStorage.setItem(INTRO_STORAGE_KEY, '1')
+    } catch {
+      // Ignore storage errors in restricted browser contexts
+    }
+    setLoading(false)
+  }, [])
 
   // Lock body scroll only while preloader is visible
   useEffect(() => {
