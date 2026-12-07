@@ -6,6 +6,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import PageTransition from './components/PageTransition'
 import Preloader from './components/Preloader'
+import ErrorBoundary from './components/ErrorBoundary'
 import './index.css'
 
 // ─── Lazy-loaded pages (code split per route) ──────────────────────
@@ -19,10 +20,38 @@ const Uses      = lazy(() => import('./pages/Uses'))
 const BookCall  = lazy(() => import('./pages/BookCall'))
 const Arena     = lazy(() => import('./pages/Arena'))
 const Resume    = lazy(() => import('./pages/Resume'))
+const NotFound  = lazy(() => import('./pages/NotFound'))
 
 // Minimal inline fallback — no spinner, just bg color matches portfolio
 const PageFallback = () => (
   <div className="fixed inset-0 bg-black" aria-hidden="true" />
+)
+
+const AppErrorFallback = (
+  <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center px-6 text-center">
+    <p className="text-[11px] font-mono uppercase tracking-[0.3em] text-[#ff7a2f] mb-3">
+      Unexpected Error
+    </p>
+    <h1 className="text-2xl sm:text-3xl font-bold mb-3">Something went wrong</h1>
+    <p className="text-sm text-gray-400 max-w-md mb-6">
+      A section failed to render. Reload the page or return to the home route.
+    </p>
+    <div className="flex flex-wrap items-center justify-center gap-3">
+      <button
+        type="button"
+        onClick={() => window.location.reload()}
+        className="px-5 py-2.5 rounded-full bg-white text-black text-xs font-semibold uppercase tracking-wider hover:bg-gray-200 transition-colors cursor-pointer"
+      >
+        Reload Page
+      </button>
+      <a
+        href="/"
+        className="px-5 py-2.5 rounded-full border border-white/20 text-white text-xs font-semibold uppercase tracking-wider hover:border-white/40 transition-colors"
+      >
+        Go Home
+      </a>
+    </div>
+  </div>
 )
 
 function AnimatedRoutes() {
@@ -43,6 +72,7 @@ function AnimatedRoutes() {
           <Route path="/book" element={<PageTransition><BookCall /></PageTransition>} />
           <Route path="/arena" element={<PageTransition><Arena /></PageTransition>} />
           <Route path="/resume" element={<PageTransition><Resume /></PageTransition>} />
+          <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
         </Routes>
       </AnimatePresence>
     </Suspense>
@@ -122,7 +152,9 @@ function App() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
           >
-            <AnimatedRoutes />
+            <ErrorBoundary fallback={AppErrorFallback}>
+              <AnimatedRoutes />
+            </ErrorBoundary>
           </motion.div>
         )}
       </AnimatePresence>

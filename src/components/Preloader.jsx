@@ -8,11 +8,12 @@ export default function Preloader({ onComplete }) {
   const [nibPos,        setNibPos]          = useState({ x: 0, y: 50 });
   const [showSub,       setShowSub]         = useState(false);
   const [inkSplats,     setInkSplats]       = useState([]);
+  const [fontReady,     setFontReady]       = useState(false);
   const rafRef       = useRef(null);
   const lastPRef     = useRef(0);
   const containerRef = useRef(null);
   const timersRef    = useRef([]);
-  const doneRef     = useRef(false);
+  const doneRef      = useRef(false);
 
   const finishIntro = useCallback(() => {
     if (doneRef.current) return;
@@ -22,15 +23,29 @@ export default function Preloader({ onComplete }) {
     onComplete();
   }, [onComplete]);
 
-  /* ─── Timeline ─────────────────────────────────────────── */
+  /* ─── Timeline (waits for Great Vibes font to avoid FOUT twist) ─── */
   useEffect(() => {
-    timersRef.current = [
-      setTimeout(() => setPhase(1), 200),
-      setTimeout(() => setShowSub(true), 1600),
-      setTimeout(() => setPhase(2), 1950),
-      setTimeout(() => setPhase(3), 2400),
-      setTimeout(() => finishIntro(), 3000),
-    ];
+    let cancelled = false;
+
+    const startTimeline = () => {
+      if (cancelled || doneRef.current) return;
+      setFontReady(true);
+      timersRef.current = [
+        setTimeout(() => setPhase(1), 120),
+        setTimeout(() => setShowSub(true), 1520),
+        setTimeout(() => setPhase(2), 1870),
+        setTimeout(() => setPhase(3), 2320),
+        setTimeout(() => finishIntro(), 2920),
+      ];
+    };
+
+    const fontLoad =
+      typeof document !== 'undefined' && document.fonts?.load
+        ? document.fonts.load("400 48px 'Great Vibes'").catch(() => {})
+        : Promise.resolve();
+    const maxWait = new Promise((resolve) => setTimeout(resolve, 900));
+
+    Promise.race([fontLoad, maxWait]).then(startTimeline);
 
     const onKeyDown = (e) => {
       if (e.key === 'Escape') finishIntro();
@@ -38,6 +53,7 @@ export default function Preloader({ onComplete }) {
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
+      cancelled = true;
       timersRef.current.forEach(clearTimeout);
       window.removeEventListener('keydown', onKeyDown);
     };
@@ -148,7 +164,14 @@ export default function Preloader({ onComplete }) {
             style={{ width: 'clamp(300px, 72vw, 780px)' }}
           >
             {/* Signature text wrapper */}
-            <div className="relative w-full select-none" style={{ lineHeight: 1.15 }}>
+            <div
+              className="relative w-full select-none"
+              style={{
+                lineHeight: 1.15,
+                opacity: fontReady ? 1 : 0,
+                transition: 'opacity 0.18s ease-out',
+              }}
+            >
 
               {/* 1. Ghost text — always visible, very faint */}
               <div
@@ -318,18 +341,6 @@ export default function Preloader({ onComplete }) {
               <span>2026</span>
             </motion.div>
           </div>
-
-          {/* ── Skip Intro button ── */}
-          <motion.button
-            type="button"
-            onClick={finishIntro}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4, duration: 0.4 }}
-            className="absolute bottom-16 left-1/2 -translate-x-1/2 z-40 px-4 py-1.5 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/30 text-[10px] font-mono uppercase tracking-[0.25em] text-white/60 hover:text-white transition-colors cursor-pointer"
-          >
-            Skip Intro →
-          </motion.button>
 
           {/* ── Bottom status bar ── */}
           <motion.div

@@ -29,9 +29,9 @@ export default function ContactModal({ onClose }) {
                 console.warn('Firestore save warning:', fsErr)
             }
 
-            // Web3Forms webhook (if configured)
-            const accessKey = 'YOUR_WEB3FORMS_KEY'
-            if (accessKey && accessKey !== 'YOUR_WEB3FORMS_KEY') {
+            // Web3Forms webhook (optional VITE_WEB3FORMS_KEY)
+            const accessKey = import.meta.env.VITE_WEB3FORMS_KEY || ''
+            if (accessKey) {
                 const res = await fetch('https://api.web3forms.com/submit', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -47,7 +47,7 @@ export default function ContactModal({ onClose }) {
                 const data = await res.json()
                 setStatus(data.success || savedToFirestore ? 'success' : 'error')
             } else {
-                setStatus('success')
+                setStatus(savedToFirestore ? 'success' : 'error')
             }
         } catch {
             setStatus('error')
@@ -180,7 +180,18 @@ export default function ContactModal({ onClose }) {
                                 </div>
 
                                 {status === 'error' && (
-                                    <p className="text-red-400 text-xs px-1">Something went wrong. Please try again.</p>
+                                    <p className="text-red-400 text-xs px-1">
+                                        Unable to deliver right now. Please try again or{' '}
+                                        <a
+                                            href={`https://mail.google.com/mail/?view=cm&fs=1&to=chitthirpara@gmail.com&su=${encodeURIComponent(form.subject || 'Portfolio Inquiry')}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="underline text-orange-300 hover:text-orange-200"
+                                        >
+                                            email me directly via Gmail
+                                        </a>
+                                        .
+                                    </p>
                                 )}
 
                                 <motion.button

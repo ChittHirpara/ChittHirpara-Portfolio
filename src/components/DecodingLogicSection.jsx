@@ -225,7 +225,7 @@ function SpotifyCard({ isInView, index }) {
             <audio
                 ref={audioRef}
                 src="/audio/no-lie.mp3"
-                preload="auto"
+                preload="none"
             />
 
             {/* Neon glow background - Enhanced when playing */}
